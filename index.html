@@ -11,89 +11,36 @@
 <link rel="manifest" href="manifest.json">
 <style>
 :root {
-  --bg: #0f1923;
-  --bg2: #162030;
-  --bg3: #1e2d3d;
+  --bg: #0f1923; --bg2: #162030; --bg3: #1e2d3d;
   --border: rgba(255,255,255,0.1);
-  --text: #e8f0f8;
-  --text2: #8fa3b8;
-  --green: #2ecc8a;
-  --green-bg: rgba(46,204,138,0.12);
-  --red: #e55;
-  --red-bg: rgba(238,85,85,0.12);
-  --accent: #3ab5e0;
-  --accent-bg: rgba(58,181,224,0.12);
-  --gold: #f0c060;
+  --text: #e8f0f8; --text2: #8fa3b8;
+  --green: #2ecc8a; --green-bg: rgba(46,204,138,0.12);
+  --red: #e55; --red-bg: rgba(238,85,85,0.12);
+  --accent: #3ab5e0; --accent-bg: rgba(58,181,224,0.12);
+  --gold: #f0c060; --gold-bg: rgba(240,192,96,0.12);
   --radius: 10px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15px; overflow-x: hidden; }
 body { display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; min-height: 100vh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-
-/* Header */
 .header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
-.header-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.header-title { font-size: 16px; font-weight: 600; }
 .header-game { font-size: 12px; color: var(--accent); font-weight: 500; }
-
-/* Nav tabs */
 .game-nav { display: flex; overflow-x: auto; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 4px; gap: 2px; scrollbar-width: none; }
 .game-nav::-webkit-scrollbar { display: none; }
 .game-tab { flex: 0 0 auto; padding: 10px 14px; font-size: 12px; font-weight: 500; color: var(--text2); border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.15s; }
 .game-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-/* Mode tabs */
-.mode-nav { display: flex; padding: 12px 16px 8px; gap: 8px; flex-wrap: wrap; }
-.mode-btn { flex: 0 0 auto; padding: 6px 12px; font-size: 12px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text2); cursor: pointer; transition: all 0.15s; }
+.mode-nav { display: flex; padding: 12px 16px 8px; gap: 8px; }
+.mode-btn { flex: 1; padding: 7px 4px; font-size: 12px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text2); cursor: pointer; transition: all 0.15s; text-align: center; }
 .mode-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
-
-/* Position tabs */
 .pos-nav { display: flex; padding: 0 16px 12px; gap: 8px; flex-wrap: wrap; }
 .pos-btn { padding: 5px 12px; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text2); cursor: pointer; transition: all 0.15s; }
 .pos-btn.active { background: var(--bg3); border-color: var(--text2); color: var(--text); }
-
-/* Stats */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 12px; }
 .stat { background: var(--bg2); border-radius: var(--radius); padding: 10px 12px; text-align: center; }
 .stat-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
-.stat-val { font-size: 20px; font-weight: 600; color: var(--text); }
+.stat-val { font-size: 20px; font-weight: 600; }
 .stat-val.good { color: var(--green); }
-
-/* Card area */
-.card-area { margin: 0 16px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 16px; display: flex; flex-direction: column; align-items: center; min-height: 200px; justify-content: center; }
-.scenario-badge { font-size: 11px; color: var(--text2); background: var(--bg3); padding: 3px 10px; border-radius: 999px; margin-bottom: 4px; }
-.pos-badge { font-size: 12px; font-weight: 500; color: var(--gold); margin-bottom: 14px; }
-
-/* Playing cards */
-.hand { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
-.card { width: 46px; height: 64px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.15); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.card .r { font-size: 16px; font-weight: 700; line-height: 1; }
-.card .s { font-size: 13px; line-height: 1; }
-.card.red .r, .card.red .s { color: #cc2200; }
-.card.black .r, .card.black .s { color: #111; }
-.hand-desc { font-size: 12px; color: var(--text2); margin-bottom: 16px; text-align: center; }
-
-/* Context label for defend/3bet modes */
-.context-label { font-size: 13px; color: var(--text); margin-bottom: 14px; text-align: center; background: var(--bg3); padding: 8px 14px; border-radius: 8px; line-height: 1.4; }
-
-/* Action buttons */
-.actions { display: flex; gap: 10px; width: 100%; }
-.act-btn { flex: 1; padding: 13px; font-size: 14px; font-weight: 600; border-radius: var(--radius); cursor: pointer; border: none; transition: all 0.12s; }
-.act-btn:active { transform: scale(0.96); }
-.act-btn.open { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
-.act-btn.fold { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
-.act-btn.call { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
-.act-btn.threebet { background: rgba(240,192,96,0.12); color: var(--gold); border: 1px solid var(--gold); }
-
-/* Feedback */
-.feedback { width: 100%; padding: 12px 14px; border-radius: var(--radius); margin-bottom: 10px; font-size: 14px; font-weight: 600; text-align: center; }
-.feedback.correct { background: var(--green-bg); color: var(--green); border: 1px solid rgba(46,204,138,0.3); }
-.feedback.wrong { background: var(--red-bg); color: var(--red); border: 1px solid rgba(238,85,85,0.3); }
-.feedback .reason { font-size: 12px; font-weight: 400; margin-top: 6px; color: var(--text2); line-height: 1.4; }
-
-.next-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 600; border-radius: var(--radius); cursor: pointer; border: none; background: var(--accent); color: #fff; transition: opacity 0.15s; }
-.next-btn:active { opacity: 0.8; }
-
-/* Reference panel */
 .ref-toggle { margin: 0 16px 8px; font-size: 12px; color: var(--text2); cursor: pointer; display: flex; align-items: center; gap: 6px; }
 .ref-toggle span { border-bottom: 1px dashed var(--text2); }
 .ref-panel { margin: 0 16px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font-size: 12px; color: var(--text2); line-height: 1.5; display: none; }
@@ -101,45 +48,56 @@ body { display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; 
 .ref-row { margin-bottom: 6px; }
 .ref-pos { font-weight: 600; color: var(--gold); }
 .ref-note { color: var(--accent); font-style: italic; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-
-/* Scrollable main */
+.card-area { margin: 0 16px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 16px; display: flex; flex-direction: column; align-items: center; min-height: 200px; justify-content: center; }
+.scenario-badge { font-size: 11px; color: var(--text2); background: var(--bg3); padding: 3px 10px; border-radius: 999px; margin-bottom: 4px; }
+.pos-badge { font-size: 12px; font-weight: 500; color: var(--gold); margin-bottom: 14px; }
+.hand { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.card { width: 46px; height: 64px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.15); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.card .r { font-size: 16px; font-weight: 700; line-height: 1; }
+.card .s { font-size: 13px; line-height: 1; }
+.card.red .r, .card.red .s { color: #cc2200; }
+.card.black .r, .card.black .s { color: #111; }
+.hand-desc { font-size: 12px; color: var(--text2); margin-bottom: 12px; text-align: center; }
+.context-label { font-size: 13px; color: var(--text); margin-bottom: 14px; text-align: center; background: var(--bg3); padding: 8px 14px; border-radius: 8px; line-height: 1.4; width: 100%; }
+.actions { display: flex; gap: 8px; width: 100%; }
+.act-btn { flex: 1; padding: 12px 6px; font-size: 13px; font-weight: 600; border-radius: var(--radius); cursor: pointer; border: none; transition: all 0.12s; }
+.act-btn:active { transform: scale(0.96); }
+.act-btn.open  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+.act-btn.fold  { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red); }
+.act-btn.call  { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+.act-btn.raise { background: var(--gold-bg);  color: var(--gold);  border: 1px solid var(--gold); }
+.feedback { width: 100%; padding: 12px 14px; border-radius: var(--radius); margin-bottom: 10px; font-size: 14px; font-weight: 600; text-align: center; }
+.feedback.correct { background: var(--green-bg); color: var(--green); border: 1px solid rgba(46,204,138,0.3); }
+.feedback.wrong   { background: var(--red-bg);   color: var(--red);   border: 1px solid rgba(238,85,85,0.3); }
+.feedback .reason { font-size: 12px; font-weight: 400; margin-top: 6px; color: var(--text2); line-height: 1.4; }
+.next-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 600; border-radius: var(--radius); cursor: pointer; border: none; background: var(--accent); color: #fff; transition: opacity 0.15s; }
+.next-btn:active { opacity: 0.8; }
 .main { flex: 1; overflow-y: auto; padding-bottom: 20px; }
 </style>
 </head>
 <body>
-
 <div class="header">
-  <div>
-    <div class="header-title">Draw Games Trainer</div>
-    <div class="header-game" id="headerGame">2-7 Single Draw</div>
-  </div>
+  <div><div class="header-title">Draw Games Trainer</div><div class="header-game" id="headerGame">2-7 Single Draw</div></div>
   <div style="font-size:24px">🃏</div>
 </div>
-
 <div class="main">
   <div class="game-nav" id="gameNav"></div>
-
   <div class="mode-nav" id="modeNav"></div>
-  <div class="pos-nav" id="posNav"></div>
-
+  <div class="pos-nav"  id="posNav"></div>
   <div class="stats">
     <div class="stat"><div class="stat-label">Correct</div><div class="stat-val" id="sCorrect">0</div></div>
     <div class="stat"><div class="stat-label">Total</div><div class="stat-val" id="sTotal">0</div></div>
     <div class="stat"><div class="stat-label">Accuracy</div><div class="stat-val" id="sPct">—</div></div>
   </div>
-
-  <div class="ref-toggle" id="refToggle" onclick="toggleRef()">
-    <span id="refToggleText">Show reference</span> ▾
-  </div>
+  <div class="ref-toggle" onclick="toggleRef()"><span id="refToggleText">Show reference</span> ▾</div>
   <div class="ref-panel" id="refPanel"></div>
-
-  <div class="card-area" id="cardArea">
-    <div class="scenario-badge" id="scenBadge">Opening RFI</div>
-    <div class="pos-badge" id="posBadge">EP (UTG)</div>
-    <div class="hand" id="handEl"></div>
-    <div class="hand-desc" id="handDescEl"></div>
-    <div class="context-label" id="contextEl" style="display:none"></div>
-    <div class="actions" id="actionsEl"></div>
+  <div class="card-area">
+    <div class="scenario-badge" id="scenBadge"></div>
+    <div class="pos-badge"      id="posBadge"></div>
+    <div class="hand"           id="handEl"></div>
+    <div class="hand-desc"      id="handDescEl"></div>
+    <div class="context-label"  id="contextEl" style="display:none"></div>
+    <div class="actions"        id="actionsEl"></div>
     <div id="feedbackArea" style="display:none;width:100%">
       <div class="feedback" id="feedbackBox"></div>
       <button class="next-btn" onclick="next()">Next hand →</button>
@@ -148,1022 +106,798 @@ body { display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; 
 </div>
 
 <script>
-// ── Game definitions ─────────────────────────────────────────────
+// ── Constants ────────────────────────────────────────────────────
+const SUITS  = ['♠','♥','♦','♣'];
+const SC     = {'♠':'black','♣':'black','♥':'red','♦':'red'};
+const RANKS  = ['A','2','3','4','5','6','7','8','9','T','J','Q','K'];
+const MODE_LABELS = { open:'Opening RFI', vsopen:'Vs an Open', bbdefend:'BB Defense' };
 
-const GAMES = {
-  '27SD': {
-    label: '2-7 Single Draw',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP','HJ','CO','BTN','SB'], defend:['MP/BTN','BB'], threebet:['BB vs CO/BTN','BTN vs CO','SB vs BTN'], bbdefend:['vs min-raise','vs 2.5-3x','vs 4x+'] },
-    ref: {
-      open: [
-        {pos:'EP', text:'Pat 10 or better. 1-card draw to 9 or better. Draw 2 to 8 with 2 low blockers (e.g. 2-3-8). NOTE: 2-3-4-5 type hands fold in single draw.'},
-        {pos:'HJ', text:'Pat 10s. 1-card draw to 10-8. 10-9 draw only with pair blocker (e.g. 10-9-7-2-10). 10-9 without blocker: fold.'},
-        {pos:'CO', text:'Pat 10s incl. pat 10-9. 1-card draws to 10. Some 2-card draws with stack pressure. 3-4-6-J-J: too light.'},
-        {pos:'BTN', text:'Pat 10s, pat Js (breakable). 1-card draws to 10-8. Draw 2 to 7 (3-6-7), draw 2 to 8 (3-6-8, 2-7-8), 4-7. Draw 2 to 9 (2-3-9): too loose. 8-6-3 without extra low: fold.'},
-        {pos:'SB', text:'Vs 21bb+: 2-3-4-6-K open 2.5–3.2x (too strong to shove). Vs ~10bb: shove only. OOP sizing: 3x–3.5x.'},
-      ],
-      defend: [
-        {pos:'EP → MP/BTN', text:'Call 1-card draws; fold 2-card draws. Call 2-3-4-7, 2-3-4-8. Do not 3-bet 1-card draws vs EP. J-9-7 vs 3-bet: call, take 1.'},
-        {pos:'CO/BTN → BB', text:'Defend 3-5-6 take 2 (mandatory). Vs 4x+: fold.'},
-        {pos:'BTN → SB', text:'3-bet or reshove with 1-card draws. Prefer pair blockers for reshoves. 9-8-6-5-5 reshove: massive profit.'},
-      ],
-      threebet: [
-        {pos:'Vs CO/BTN open', text:'1-card draws, snow hands (trips, two-pair with low blockers). Size: 3.5–4.5x.'},
-        {pos:'Vs wide BTN', text:'3-bet shove with 1-card draws. Prefer pair blockers.'},
-        {pos:'Snow candidates', text:'3-3-3-7-7, 3-3-7-7-5 >> 2-2-5-7-7. 4-5-6-6-Q, 4-5-6-5-5: easy snow.'},
-      ],
-      bbdefend: [
-        {pos:'vs min-raise', text:'3-5-6 take 2 (mandatory). 2-3-7 with extra deuce: defend.'},
-        {pos:'vs 2.5-3x', text:'1-card draws. 2-card draws with blockers.'},
-        {pos:'vs 4x+', text:'Fold 2-card draws. 1-card draws: call or 4-bet. No calling range taking 2 vs 4.5x.'},
-      ]
-    }
-  },
-  '27TD': {
-    label: '2-7 Triple Draw',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP','HJ','CO','BTN'], defend:['BTN vs CO','CO vs HJ','2-2 after 3-bet'], threebet:['BB vs BTN','BTN vs CO','SB vs BTN'], bbdefend:['vs SB','vs BTN'] },
-    ref: {
-      open: [
-        {pos:'EP (19.8%)', text:'Pat 8s or better. Premium 1-card 7 draws (2347–2567). Straight 1-card 7 draws (2345–2456). 1-card to 86/87 with deuce. 234-267. 238-258.'},
-        {pos:'HJ (21.6%)', text:'EP hands + any 1-card to 87 without straight draw. 268.'},
-        {pos:'CO (31.8%)', text:'HJ hands + 278, 3457, 3467, 347–367, 348–378, 27.'},
-        {pos:'BTN (44.9%)', text:'CO hands + 345, 346, 457, 458, 467, 468. 23–26.'},
-      ],
-      defend: [
-        {pos:'BTN vs CO', text:'2-3-4, 2-3-7 with blockers → 3-bet. 4-5-7 with extra low blocker: 3-bet. 4-5-7 without blocker: fold.'},
-        {pos:'CO vs HJ', text:'Call all 2-card draws (let SB/BB overcall). Fold 3-card draws.'},
-        {pos:'2-2 after 3-bet', text:'2-3, 2-4, 2-5, 2-6, 2-7. 3-4 + blocker: call take 3. 3-4 alone; 2-3 alone: fold.'},
-      ],
-      threebet: [
-        {pos:'BB vs BTN', text:'3-bet with extra 8 blocker (correct if BTN loose).'},
-        {pos:'BTN vs CO', text:'3-bet all 2-card draws. 3-4-7 always; 4-5-7 with blocker.'},
-        {pos:'SB vs BTN', text:'3-bet all 2-card draws you play. 2-3-4-5 or 3-4-5-7 + extra 4: 3-bet take 1.'},
-      ],
-      bbdefend: [
-        {pos:'vs SB', text:'Defend 6-4 for sure, maybe 6-5. Never defend and take 4. Not hands that multi-way take 2 and HU take 1.'},
-        {pos:'vs BTN', text:'Extra 8 blocker: 3-bet. Depends on BTN tendencies.'},
-      ]
-    }
-  },
-  'BADUGI': {
-    label: 'Badugi',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP','MP (LJ/HJ)','CO','BTN','SB'], defend:['EP→MP/CO/BTN','EP→BB','HJ/LJ→CO/BTN','CO→BB','BTN→BB','BTN→SB'], threebet:['vs EP','vs HJ/LJ','vs CO','vs BTN'], bbdefend:['vs EP','vs HJ','vs CO','vs BTN'] },
-    ref: {
-      open: [
-        {pos:'EP', text:'Pat badugis J-high or better. Strong 1-card draws A-2-3 through ~A-3-7. No 2-card draws. No rough 7+ draws (7-6-3, 9-6-5). J-badugi is about the weakest pat hand to open.'},
-        {pos:'MP (LJ/HJ)', text:'Add smooth 7–8 draws: A-4-7, 2-3-7, 3-4-6. Some 2-card draws with blockers (A-2). Breakable Q-badugis. D2-3-8 with extra 3 fine from HJ.'},
-        {pos:'CO', text:'Most 1-card draws, all 3-card 8s. Smooth 9-draws become marginal opens. Still fold weakest 1-card draws (8-7-6).'},
-        {pos:'BTN', text:'Nearly all 1-card draws (incl. rough ones: 8-7-5, even 9-7-2 vs weak opponents). Snow hands with 3 suited under-8. D2-5-7 with blocker standard.'},
-        {pos:'SB', text:'Raise all 1-card draws (even A-4-8, 3-4-8). Limp all 2-card draws. A-4-7: raise. Naked A-4: limp. A-2-8: limp and draw 2. 3-4-8: raise and draw 1.'},
-      ],
-      defend: [
-        {pos:'EP → MP/CO/BTN', text:'All 1-card draws (call, don\'t 3-bet). Fold weak 2-card draws. Key: call keeps range uncapped.'},
-        {pos:'EP → BB', text:'All 1-card draws. A-2-4 for balance. 2-card draws for 1 bet. Fold K/Q badugis vs tight EP + good players.'},
-        {pos:'HJ/LJ → CO/BTN', text:'Call or 3-bet 1-card draws. Fold weak 2-card draws.'},
-        {pos:'CO → BB', text:'3-bet all 1-card draws. Defend 3-4, A-5. Fold 3-5 and weaker.'},
-        {pos:'BTN → BB', text:'Defend wider: D2-5 in cash. All 1-card draws.'},
-        {pos:'BTN → SB', text:'3-bet all 1-card draws to knock out BB. Fold weak 2-card draws.'},
-      ],
-      threebet: [
-        {pos:'vs EP (UTG/MP)', text:'CALL all 1-card draws. EP shouldn\'t have 2-card draws. 3-betting caps the calling range.'},
-        {pos:'vs HJ/LJ', text:'3-bet 1-card draws. They open some 2-card draws; 1-card draws push equity edge.'},
-        {pos:'vs CO', text:'3-bet ALL 1-card draws. CO opens many 2-card draws. From SB: 3-bet to knock out BB.'},
-        {pos:'vs BTN', text:'3-bet ALL 1-card draws. BTN has widest range. 3-bet everything from the blinds incl. 3-4-6, 2-3-7.'},
-      ],
-      bbdefend: [
-        {pos:'vs EP', text:'All 1-card draws (call, don\'t 3-bet). A-2-4 for balance. 2-card draws (A-2, A-3, 2-3) for 1 bet. Fold K/Q badugis vs tight EP.'},
-        {pos:'vs HJ', text:'All 1-card draws (call for balance). Weakest 2-card: ~A-4, D2-4. D2-5-7 is close. D2-6 is a fold.'},
-        {pos:'vs CO', text:'Defend 3-4 and A-5. 3-bet all 1-card draws. Fold 3-5, 3-6 (too loose).'},
-        {pos:'vs BTN', text:'Defend wider (D2-5 in cash). All 1-card draws. 8-4 and worse fold.'},
-      ]
-    }
-  },
-  'BADEUCY': {
-    label: 'Badeucy',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP','HJ','CO','BTN'], defend:['MP/CO/BTN vs EP','BB vs CO/BTN'], threebet:['BB vs BTN','BTN vs CO','SB vs BTN','2-3-4/2-3-7 + blockers'], bbdefend:['vs CO','vs BTN','vs SB'] },
-    ref: {
-      open: [
-        {pos:'EP (~12.5%)', text:'Pat 8s or better. Premium 7 draws (2-3-4-7) rainbow or 3 suits. Straight 7 draws with deuce (2-3-4-5 through 2-4-5-6) rainbow/3 suits. 3-4-5-6 through 3-5-6-7 rainbow/3 suits. 1-card draw to 86/87 with deuce rainbow/3 suits. 2-3-4 through 2-6-7, 2-3-8 through 2-5-8 rainbow. 3-4-5 through 3-5-7 rainbow.'},
-        {pos:'HJ (~14.2%)', text:'All EP hands + any Three to Six rainbow.'},
-        {pos:'CO (~23.9%)', text:'All HJ hands + A27–A57, 237–257, 347, 357, 457 rainbow. Four Wheel two suits. Three Wheel two suits.'},
-        {pos:'BTN (~40.4%)', text:'All CO hands + Four to Six two suits. Three to Six two suits. A2–34 rainbow.'},
-      ],
-      defend: [
-        {pos:'MP/CO/BTN vs EP', text:'Strong 1-card draws; hands that can make 7-low + 7-badugi. Fold weak 2-card draws and rough draws.'},
-        {pos:'BB vs CO/BTN', text:'Defend 4-5-7 type hands even against 3-bet. 3-bet all 2-card draw hands from button vs cutoff. Fold 4-7 multi-way without blockers (close). 5-9 (too weak).'},
-      ],
-      threebet: [
-        {pos:'BB vs BTN', text:'3-bet with extra 8 blocker (if BTN loose).'},
-        {pos:'BTN vs CO', text:'3-bet all 2-card draws. 3-4-7 always; 4-5-7 with blocker.'},
-        {pos:'SB vs BTN', text:'3-bet all 2-card draws. 2-3-4-5 or 3-4-5-7 + extra 4: 3-bet take 1. Vs 4-bet: take 1.'},
-        {pos:'2-3-4/2-3-7 + blockers', text:'Can 3-bet for value. OOP call reasonable; extra blockers matter.'},
-      ],
-      bbdefend: [
-        {pos:'vs CO', text:'4-5-7, 2-4-5-7 type hands. Defend 4-5-7 even against 3-bet. Fold 4-7 multi-way without blocker. 5-9: always fold.'},
-        {pos:'vs BTN', text:'Defend 5-8 and better heads-up. Fold 5-9. Defend threshold is 5-8.'},
-        {pos:'vs SB', text:'2-3-6, 2-6-6 type hands. Fold 5-9, 4-7 multi-way.'},
-      ]
-    }
-  },
-  'BADACEY': {
-    label: 'Badacey',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP','HJ','CO','BTN'], defend:['MP/CO/BTN vs EP','CO/BTN vs HJ','BTN/BB vs CO','BB vs BTN'], threebet:['Strong 2-card hands','2-3-4 from SB vs HJ','A-5-7 vs 3-bet','4-5-6-9 with blockers'], bbdefend:['vs CO','vs HJ','vs BTN'] },
-    ref: {
-      open: [
-        {pos:'EP (10.3%)', text:'Good Pat 7s or better. Four Wheel Cards (2345) rainbow or 3 suits. Four to Six (A256) rainbow or 3 suits. Three Wheel rainbow. A26–A46 rainbow.'},
-        {pos:'HJ (13.6%)', text:'EP hands + Any Three to Six rainbow.'},
-        {pos:'CO (23.9%)', text:'HJ hands + A27–A57, 237–257, 347, 357, 457 rainbow. Four Wheel two suits. Three Wheel two suits.'},
-        {pos:'BTN (40.4%)', text:'CO hands + Four to Six two suits. Three to Six two suits. A2–34 rainbow.'},
-      ],
-      defend: [
-        {pos:'MP/CO/BTN vs EP', text:'Strong 1-card draws; hands that can make 7-low + 7-badugi. Fold weak 2-card draws and rough draws.'},
-        {pos:'CO/BTN vs HJ', text:'Same as EP defense, plus medium draws.'},
-        {pos:'BTN/BB vs CO', text:'Defend 3-5; 3-bet strong 1-card draws. Fold 3-6 and weaker vs tight CO.'},
-        {pos:'BB vs BTN', text:'Defend wider; 3-bet 1-card draws. Depends on opponent.'},
-      ],
-      threebet: [
-        {pos:'Strong 2-card (2-3-5, A-3+ suited low)', text:'3-bet rather than flat. Flatting reveals a 2-card hand and loses deception.'},
-        {pos:'2-3-4 from SB vs HJ', text:'3-bet to over-represent. Preferred exploitatively when BTN just calls.'},
-        {pos:'A-5-7 vs 3-bet', text:'Defend (call). After catching blocker + 5 in 2-2 spot, treat as 2-card draw to A-2-7.'},
-        {pos:'4-5-6-9 with blockers vs wide opener', text:'Consider 3-bet. Vs wide openers/normal HU steal can 3-bet despite bad draw for Badugi.'},
-      ],
-      bbdefend: [
-        {pos:'vs CO', text:'3-4 and A-5; 3-bet all 1-card draws. Fold 3-5, 3-6.'},
-        {pos:'vs HJ', text:'Defend 3-5. (Partially covered in source.)'},
-        {pos:'vs BTN', text:'Defend wider. Depends on opponent.'},
-      ]
-    }
-  },
-  'A5TD': {
-    label: 'A-5 Triple Draw',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP/HJ (~27%)','CO (~32%)','BTN (~43%)'], defend:['MP/CO/BTN vs EP','SB vs EP','BB vs EP','BB vs Late (CO/BTN)','BB vs SB'], threebet:['Any position','Tight EP situation','Loose aggressive late'], bbdefend:['vs Late (CO/BTN)','vs SB'] },
-    ref: {
-      open: [
-        {pos:'EP/HJ (~27%)', text:'Made 7s or better. Four wheel cards. Four to a six. Three wheel cards. A26, A46, 236, 246, 346. Bottom hand 346 has ~46% vs A23. Three-card sixes building toward 65-low excluded (reverse implied odds).'},
-        {pos:'CO (~32%)', text:'EP hands + Three to a six. If button/blinds loose, trim bottom (356, 456). If remaining players tight/weak, can add A2, A3, 23.'},
-        {pos:'BTN (~43%)', text:'CO hands + A2 through 34. Aggressive range. If blinds very tight, can open more three-card draws; avoid over-opening (opponents notice raise-and-draw-three).'},
-      ],
-      defend: [
-        {pos:'MP/CO/BTN vs EP', text:'Re-raise any pat hand or 1-card draw. Re-raise premium 2-card draws (A23, A24, A34) vs openers who open A2. Against other 2-card draws: A23 ~55/45 favorite — can cold-call to allow weak player in blinds.'},
-        {pos:'SB vs EP', text:'Raise or fold. If hand is playable, re-raise to knock out BB. Exception: can call with A2 vs loose aggressive late opener; fold A2 vs tight EP.'},
-        {pos:'BB vs EP', text:'Play a little tighter than button opening range.'},
-        {pos:'BB vs Late (CO/BTN)', text:'Defend with at least button opening range. When raised by SB: add A5, 25, 35, 45 to button range to exceed 50%. Re-raise any 2-card draw or better.'},
-        {pos:'BB vs SB', text:'Re-raise many hands (position + must not let SB open any two profitably).'},
-      ],
-      threebet: [
-        {pos:'Any opener', text:'Re-raise any pat hand or 1-card draw. Worst 1-card draw 3456 vs A23 has ~58% equity. Re-raise premium 2-card draws (A23, A24, A34) vs openers who open 3-card draws like A2.'},
-        {pos:'vs Tight EP', text:'Fold A2 from SB.'},
-        {pos:'vs Loose aggressive late', text:'Can call A2 from SB.'},
-      ],
-      bbdefend: [
-        {pos:'vs Late (CO/BTN)', text:'Defend with at least button opening range. Against SB raise: add A5, 25, 35, 45 to button range; re-raise any 2-card draw or better to exceed 50%.'},
-        {pos:'vs SB', text:'Re-raise many hands. Must not let SB open any two profitably.'},
-      ]
-    }
-  },
-  '5CD': {
-    label: '5-Card Draw',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['UTG','HJ','CO','BTN','SB'], defend:['MP/CO vs EP','BTN vs EP','CO/BTN vs MP','BB/SB vs CO/BTN'], threebet:['vs EP','vs MP/HJ','vs CO/BTN','SB/BB vs BTN'], bbdefend:['vs EP','vs MP/HJ','vs CO','vs BTN'] },
-    ref: {
-      open: [
-        {pos:'UTG', text:'KK (with ace blocker) or AA. Ace-high flush draw (table-dependent). Two pair (JJ up) or better. Pat 7-5 or better (break for wheel). Four to a wheel. Four to a six with ace or straight draw.'},
-        {pos:'HJ', text:'KK+. A/K-high flush draws. All two pair or better. Pair of aces. Pat 7-5 or better. Four to a wheel.'},
-        {pos:'CO', text:'QQ+. All flush draws (Q-high+). High OESD (K-Q-J-T type). All two pair or better. 66-JJ (judgement). Four broadway cards (A-Q-J-T).'},
-        {pos:'BTN (51%)', text:'99+. All flush draws. All OESD. High gutshots, ace-high. Three to a wheel (2♥3♥5♠). Three to a six with ace. Qualifying pairs (66+).'},
-        {pos:'SB', text:'99+. A/K-high flush draws only (OOP). Two pair or better. Pat 7-5 or better. Four to a wheel.'},
-      ],
-      defend: [
-        {pos:'MP/CO vs EP (tight)', text:'Ace-high flush draw, four to a wheel, trips. Fold everything else — EP range is very strong.'},
-        {pos:'BTN vs EP', text:'King-high flush, four to a six with ace, aces, strong two pair. Fold weak flushes, three-card lows, pairs below AA.'},
-        {pos:'CO/BTN vs MP', text:'Queen-high+ flush, four to a wheel, four to a six, two pair, aces. Fold three-card lows without ace, weak flushes.'},
-        {pos:'BB/SB vs CO/BTN', text:'Four to a seven with ace, three to a wheel with ace, any flush, aces, QQ+. Fold weak lows without ace, three-card lows without ace.'},
-      ],
-      threebet: [
-        {pos:'vs EP', text:'Trips+, premium two-way draws (A♥3♥4♥5♥). EP range very strong — only 3-bet with dominant hands.'},
-        {pos:'vs MP/HJ', text:'Trips+, two pair, AA. Re-raise for value and to charge draws.'},
-        {pos:'vs CO/BTN', text:'Two pair+, AA, ace-high flush draw (semi-bluff). Wider range — button opens wide, punish with 3-bets.'},
-        {pos:'SB/BB vs BTN steal', text:'QQ+, trips+, strong flush draws. Attack wide button opens. Build pot with made hands while OOP.'},
-      ],
-      bbdefend: [
-        {pos:'vs EP', text:'Trips+, two pair, AA, ace-high flush draws. Fold KK and below — EP range is AA+ or two pair+.'},
-        {pos:'vs MP/HJ', text:'Two pair+, AA, KK, ace/king-high flush draws. Fold QQ and below, low draws.'},
-        {pos:'vs CO', text:'AA+, QQ-KK, all flush draws, four to a wheel, four to a six, three to a wheel with ace. Fold JJ and below, gutshots.'},
-        {pos:'vs BTN', text:'TT+, all flush draws (with good pot odds from ante), high OESD. Fold 99 and below, low gutshots.'},
-      ]
-    }
-  },
-  'ARCHIE': {
-    label: 'Archie (6-6)',
-    modes: ['open','defend','threebet','bbdefend'],
-    positions: { open:['EP (UTG)','Middle Position','Late (CO/BTN)'], defend:['MP/CO vs EP (tight)','BTN vs EP','CO/BTN vs MP','BB/SB vs CO/BTN'], threebet:['vs EP','vs MP','vs CO/BTN','SB/BB vs BTN steal'], bbdefend:['vs EP','vs MP','vs CO','vs BTN'] },
-    ref: {
-      open: [
-        {pos:'EP (UTG)', text:'High: Two pair (jacks up) or better, pair of aces (tight games), ace-high flush draw, straight flush draws (Q♠J♣T♠9♦). Low: Pat 7-5 or better, four to a wheel (A-2-3-4, A-2-3-5, A-2-4-5), four to a six with ace or straight draw, flush draws with four low cards (2♥3♥6♥7♥).'},
-        {pos:'Middle Position', text:'High: All two pair or better, pair of aces, pair of kings (tight games), queen-high or better flush draws. Low: Pat 7-5 or better, four to a wheel, four to a six with ace or straight draw, flush draws with three low cards (2♥3♥5♥).'},
-        {pos:'Late (CO/BTN ~51%)', text:'High: All two pair or better, QQ+, pairs 66-JJ (judgement — qualify immediately with 6-6), all flush draws, four broadway cards (A♠Q♦J♥T♠). Low: Pat 7-5 or better, four to a wheel, four to a six, three to a wheel (2♥3♥5♠), three to a six with ace (A♠3♦6♥). DO NOT open: weak lows without ace/straight draw (2-4-6-7, 2-4-5-7) — ~20% equity in 3-way pots.'},
-      ],
-      defend: [
-        {pos:'MP/CO vs EP (tight)', text:'Ace-high flush draw, four to a wheel, trips. Fold everything else — EP range is very strong.'},
-        {pos:'BTN vs EP', text:'King-high flush, four to a six with ace, aces, strong two pair.'},
-        {pos:'CO/BTN vs MP', text:'Queen-high+ flush, four to a wheel, four to a six, two pair, aces.'},
-        {pos:'BB/SB vs CO/BTN', text:'Four to a seven with ace, three to a wheel with ace, any flush, aces, QQ+.'},
-      ],
-      threebet: [
-        {pos:'vs EP', text:'Trips+, premium two-way draws (A♥3♥4♥5♥). EP range very strong. Balance range with flush draws.'},
-        {pos:'vs MP', text:'Trips+, ace-high flush draws, four to a wheel (A-2-3-4). Re-raise to isolate and protect equity.'},
-        {pos:'vs CO/BTN', text:'Two pair+, ace-high flush draws, premium four-card lows, aces. Mix in flush draws for balance.'},
-        {pos:'SB/BB vs BTN steal', text:'Trips+, aces, strong flush draws, four to a wheel. Attack wide button opens.'},
-      ],
-      bbdefend: [
-        {pos:'vs EP', text:'Trips+, ace-high flush draws, four to a wheel, aces. Fold most other hands — EP range is too strong.'},
-        {pos:'vs MP', text:'Two pair+, king-high+ flush draws, four to a wheel, four to a six with ace, aces.'},
-        {pos:'vs CO', text:'QQ+, all flush draws, four to a wheel, four to a six, three to a wheel with ace. Fold weak lows without ace.'},
-        {pos:'vs BTN', text:'66+, all flush draws, four to a wheel, four to a six, three to a wheel, some three-card lows with ace. Fold three to a six or worse without ace.'},
-      ]
-    }
-  }
-};
-
-const MODE_LABELS = { open:'Opening RFI', defend:'Calling/Defending', threebet:'3-Bet Range', bbdefend:'BB Defense' };
-const ACTION_LABELS = { open:'Open raise', fold:'Fold', call:'Call', threebet:'3-Bet', bbdefend_call:'Defend/Call' };
-
-// ── State ────────────────────────────────────────────────────────
-let game = '27SD';
-let mode = 'open';
-let pos = '';
-let correct = 0, total = 0;
-let curHand = null;
-
-// ── Card deck helpers ────────────────────────────────────────────
-const SUITS = ['♠','♥','♦','♣'];
-const SUIT_COLOR = {'♠':'black','♣':'black','♥':'red','♦':'red'};
-const RANKS = ['A','2','3','4','5','6','7','8','9','T','J','Q','K'];
-function rv(r) { return RANKS.indexOf(r); }
-function randSuit() { return SUITS[Math.floor(Math.random()*4)]; }
-function randFrom(a) { return a[Math.floor(Math.random()*a.length)]; }
-function mkCard(r,s) { return {r,s}; }
-function uniqueCards(n, pool, exclude=[]) {
-  const out = []; let tries=0;
-  while(out.length<n && tries++<300) {
-    const r = randFrom(pool);
-    if(!out.find(c=>c.r===r) && !exclude.includes(r)) out.push(mkCard(r,randSuit()));
+function rv(r){ return RANKS.indexOf(r); }
+function rS(){ return SUITS[Math.floor(Math.random()*4)]; }
+function rF(a){ return a[Math.floor(Math.random()*a.length)]; }
+function mk(r,s){ return {r,s:s||rS()}; }
+function uniq(n,pool,excl=[]){
+  const out=[]; let t=0;
+  while(out.length<n&&t++<400){
+    const r=rF(pool);
+    if(!out.find(c=>c.r===r)&&!excl.includes(r)) out.push(mk(r,rS()));
   }
   return out;
 }
-function hasPair(cs) { const r=cs.map(c=>c.r); return r.some((x,i)=>r.indexOf(x)!==i); }
-function isFlush(cs) { return cs.every(c=>c.s===cs[0].s); }
-function isStraight(cs) {
+function hasPair(cs){ const r=cs.map(c=>c.r); return r.some((x,i)=>r.indexOf(x)!==i); }
+function isFlush(cs){ return cs.length>1&&cs.every(c=>c.s===cs[0].s); }
+function isStraight(cs){
   if(hasPair(cs)) return false;
   const v=cs.map(c=>rv(c.r)).sort((a,b)=>a-b);
-  return v[4]-v[0]===4;
+  return v[v.length-1]-v[0]===v.length-1;
 }
-function hand27Val(cs) {
+function hi27(cs){ // highest card value in 2-7 (99 = invalid)
   if(hasPair(cs)||isFlush(cs)||isStraight(cs)) return 99;
   return Math.max(...cs.map(c=>rv(c.r)));
 }
-function sortByRank(cs) { return [...cs].sort((a,b)=>rv(a.r)-rv(b.r)); }
-function handDesc27(cs,draws) {
-  const s=sortByRank(cs).map(c=>c.r).join('-');
-  if(draws===0) return `Pat: ${s}`;
-  return `${draws}-card draw: ${s}`;
+function sortR(cs){ return [...cs].sort((a,b)=>rv(a.r)-rv(b.r)); }
+function descLow(cs,draws){
+  const s=sortR(cs).map(c=>c.r).join('-');
+  return draws===0?`Pat: ${s}`:`${draws}-card draw: ${s}`;
 }
-function handDescHigh(cs) {
-  const r=cs.map(c=>c.r);
+function descHigh(cs){
   const cnt={};
-  r.forEach(x=>cnt[x]=(cnt[x]||0)+1);
-  const pairs=Object.entries(cnt).filter(([,v])=>v>=2).map(([k])=>k).sort((a,b)=>rv(b)-rv(a));
-  if(pairs.length>=2) return `Two pair: ${pairs[0]}s and ${pairs[1]}s`;
-  if(pairs.length===1 && cnt[pairs[0]]===3) return `Three of a kind: ${pairs[0]}s`;
-  if(pairs.length===1 && cnt[pairs[0]]>=4) return `Four of a kind: ${pairs[0]}s`;
-  if(pairs.length===1) return `Pair of ${pairs[0]}s`;
-  if(isFlush(cs)) return `Flush draw (${cs[0].s})`;
-  const sorted=sortByRank(cs).map(c=>c.r);
-  return `High card: ${sorted.join('-')}`;
+  cs.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
+  const pairs=Object.keys(cnt).filter(k=>cnt[k]>=2).sort((a,b)=>rv(b)-rv(a));
+  if(pairs.length>=2) return `Two pair: ${pairs[0]}s & ${pairs[1]}s`;
+  if(pairs[0]&&cnt[pairs[0]]>=4) return `Four of a kind: ${pairs[0]}s`;
+  if(pairs[0]&&cnt[pairs[0]]===3) return `Three of a kind: ${pairs[0]}s`;
+  if(pairs[0]) return `Pair of ${pairs[0]}s`;
+  if(isFlush(cs)) return `Flush (${cs[0].s})`;
+  return `High card: ${sortR(cs).map(c=>c.r).join('-')}`;
+}
+function renderHand(cs){
+  return cs.map(c=>`<div class="card ${SC[c.s]}"><span class="r">${c.r}</span><span class="s">${c.s}</span></div>`).join('');
 }
 
-function renderHand(cs) {
-  return cs.map(c=>`<div class="card ${SUIT_COLOR[c.s]}"><span class="r">${c.r}</span><span class="s">${c.s}</span></div>`).join('');
-}
+// ── hand() helper — returns {cards,draws,correctAction,reason,context?}
+// correctAction is always one of: 'open','fold','call','raise'
+// For open mode: 'open' or 'fold'
+// For vsopen / bbdefend: 'call','raise','fold'
 
-// ── Hand generators per game+mode+position ──────────────────────
-
-function genHand() {
-  const g=game, m=mode, p=pos;
-  if(g==='27SD') return gen27SD(m,p);
-  if(g==='27TD') return gen27TD(m,p);
-  if(g==='BADUGI') return genBadugi(m,p);
-  if(g==='BADEUCY') return genBadeucy(m,p);
-  if(g==='BADACEY') return genBadacey(m,p);
-  if(g==='A5TD') return genA5TD(m,p);
-  if(g==='5CD') return gen5CD(m,p);
-  if(g==='ARCHIE') return genArchie(m,p);
-  return {cards:uniqueCards(5,RANKS), draws:1, isOpen:false, reason:'?', actions:['open','fold']};
-}
-
-// ─ 2-7 Single Draw ──────────────────────────────────────────────
-function gen27SD(m,p) {
+// ── 2-7 Single Draw ──────────────────────────────────────────────
+function h27SD(mode,pos){
   const r=Math.random();
-  if(m==='open') {
-    if(p==='EP') {
-      if(r<0.18) { // Pat 9 or better
-        const lows=['2','3','4','5','6','7','8','9'];
-        let cs; let att=0;
-        do { cs=uniqueCards(5,lows); att++; } while((hand27Val(cs)>rv('9')||hand27Val(cs)===99)&&att<200);
-        const v=hand27Val(cs); return {cards:cs,draws:0,isOpen:true,reason:`Pat ${RANKS[v]}-low — EP opens pat 10 or better.`,actions:['open','fold']};
-      }
-      if(r<0.32) { // Pat 10
-        const lows=['2','3','4','5','6','7','8','9','T'];
-        let cs; let att=0;
-        do { cs=uniqueCards(5,lows); att++; } while((hand27Val(cs)!==rv('T')||hand27Val(cs)===99)&&att<200);
-        return {cards:cs,draws:0,isOpen:true,reason:`Pat T-low — EP opens pat 10 or better.`,actions:['open','fold']};
-      }
-      if(r<0.44) { // Pat J+ fold
-        let cs; let att=0;
-        do { cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T','J','Q']); att++; } while((hand27Val(cs)<rv('J')||hand27Val(cs)===99)&&att<200);
-        return {cards:cs,draws:0,isOpen:false,reason:`Pat J or worse — EP stops at pat 10. Fold.`,actions:['open','fold']};
-      }
-      if(r<0.57) { // 1-card draw to 9 or better
-        const made=uniqueCards(4,['2','3','4','5','6','7','8','9']);
-        const filler=mkCard(randFrom(['T','J','Q','K']),randSuit());
-        const cs=[...made,filler];
-        const best=Math.max(...made.map(c=>rv(c.r)));
-        const ok=best<=rv('9')&&!hasPair(made);
-        return {cards:cs,draws:1,isOpen:ok,reason:ok?`1-card draw to ${RANKS[best]}-low — EP threshold is 1-card to 9 or better.`:`1-card draw to ${RANKS[best]} — too rough for EP. Need draw to 9 or better.`,actions:['open','fold']};
-      }
-      if(r<0.67) { // 2-3-4-5 type — fold
-        const cs=[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard(randFrom(['J','Q','K']),randSuit())];
-        return {cards:cs,draws:1,isOpen:false,reason:`2-3-4-5 draw — great in triple draw, folds in single draw. Prefer 9-8-7-3 type draws.`,actions:['open','fold']};
-      }
-      if(r<0.82) { // 2-card draw to 8 with 2 low blockers
-        const low=uniqueCards(3,['2','3','4','5','6','7','8']);
-        const fill=uniqueCards(2,['9','T','J','Q'],low.map(c=>c.r));
-        const cs=[...low,...fill];
-        const best=Math.max(...low.map(c=>rv(c.r)));
-        const blockers=low.filter(c=>rv(c.r)<=rv('4')).length;
-        const ok=best<=rv('8')&&blockers>=2;
-        return {cards:cs,draws:2,isOpen:ok,reason:ok?`2-card draw to 8 with 2 low blockers — meets EP threshold.`:`2-card draw to 8 needs 2 low blockers (like 2-3-x). ${blockers<2?'Only '+blockers+' blocker(s).':''}`,actions:['open','fold']};
-      }
-      const cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T','J','Q']);
-      return {cards:cs,draws:2,isOpen:false,reason:`Rough hand — doesn't meet EP opening requirements.`,actions:['open','fold']};
+  if(mode==='open'){
+    if(pos==='EP'){
+      if(r<.18){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9']);}while((hi27(cs)>rv('9')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'open',reason:`Pat ${RANKS[hi27(cs)]}-low — EP opens pat 10 or better.`};}
+      if(r<.32){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9','T']);}while((hi27(cs)!==rv('T')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'open',reason:`Pat T-low — EP opens pat 10 or better.`};}
+      if(r<.44){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9','T','J','Q']);}while((hi27(cs)<rv('J')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'fold',reason:`Pat J or worse — EP stops at pat 10. Fold.`};}
+      if(r<.57){const m=uniq(4,['2','3','4','5','6','7','8','9']),f=mk(rF(['T','J','Q','K']));const cs=[...m,f],b=Math.max(...m.map(c=>rv(c.r))),ok=b<=rv('9')&&!hasPair(m);return{cards:cs,draws:1,correctAction:ok?'open':'fold',reason:ok?`1-card draw to ${RANKS[b]}-low — EP opens 1-card draws to 9 or better.`:`1-card draw to ${RANKS[b]} — too rough for EP.`};}
+      if(r<.67){const cs=[mk('2'),mk('3'),mk('4'),mk('5'),mk(rF(['J','Q','K']))];return{cards:cs,draws:1,correctAction:'fold',reason:`2-3-4-5 type draw — folds in single draw. Great in triple draw, not here.`};}
+      if(r<.82){const low=uniq(3,['2','3','4','5','6','7','8']),fill=uniq(2,['9','T','J','Q'],low.map(c=>c.r));const cs=[...low,...fill],b=Math.max(...low.map(c=>rv(c.r))),bl=low.filter(c=>rv(c.r)<=rv('4')).length,ok=b<=rv('8')&&bl>=2;return{cards:cs,draws:2,correctAction:ok?'open':'fold',reason:ok?`2-card draw to 8 with 2 low blockers — meets EP threshold.`:`2-card draw needs 2 low blockers (2-3-x). Only ${bl} blocker(s) here.`};}
+      return{cards:uniq(5,['2','3','4','5','6','7','8','9','T','J','Q']),draws:2,correctAction:'fold',reason:`Rough hand — doesn't meet EP opening requirements.`};
     }
-    if(p==='HJ') {
-      if(r<0.22) {
-        let cs; let att=0;
-        do{cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T']);att++;}while((hand27Val(cs)>rv('T')||hand27Val(cs)===99)&&att<200);
-        return {cards:cs,draws:0,isOpen:true,reason:`Pat 10-low — HJ opens pat 10s.`,actions:['open','fold']};
-      }
-      if(r<0.45) {
-        const made=uniqueCards(4,['2','3','4','5','6','7','8','T']);
-        const filler=mkCard(randFrom(['J','Q','K']),randSuit());
-        const cs=[...made,filler];
-        const best=Math.max(...made.map(c=>rv(c.r)));
-        const ok=best<=rv('T')&&!hasPair(made);
-        return {cards:cs,draws:1,isOpen:ok,reason:ok?`1-card draw to ${RANKS[best]}-low — HJ opens 1-card draws to T-8.`:`1-card draw too rough for HJ.`,actions:['open','fold']};
-      }
-      if(r<0.60) {
-        const cs=[mkCard('T','♠'),mkCard('9',randSuit()),mkCard('7',randSuit()),mkCard('2',randSuit()),mkCard('T','♥')];
-        return {cards:cs,draws:1,isOpen:true,reason:`T-9 draw WITH pair blocker (pair of Tens) — HJ can open this.`,actions:['open','fold']};
-      }
-      if(r<0.75) {
-        const cs=[mkCard('T',randSuit()),mkCard('9',randSuit()),mkCard('7',randSuit()),mkCard('3',randSuit()),mkCard(randFrom(['J','Q','K']),randSuit())];
-        return {cards:cs,draws:1,isOpen:false,reason:`T-9 draw WITHOUT pair blocker — HJ folds this. Need pair blocker to open 10-9 draws.`,actions:['open','fold']};
-      }
-      const cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T','J']);
-      return {cards:cs,draws:2,isOpen:false,reason:`Too rough for HJ — need 1-card draw to T-8 range.`,actions:['open','fold']};
+    if(pos==='HJ'){
+      if(r<.22){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9','T']);}while((hi27(cs)>rv('T')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'open',reason:`Pat T-low — HJ opens pat 10s.`};}
+      if(r<.45){const m=uniq(4,['2','3','4','5','6','7','8','T']),f=mk(rF(['J','Q','K']));const cs=[...m,f],b=Math.max(...m.map(c=>rv(c.r))),ok=b<=rv('T')&&!hasPair(m);return{cards:cs,draws:1,correctAction:ok?'open':'fold',reason:ok?`1-card draw to ${RANKS[b]}-low — HJ opens 1-card draws to T-8.`:`1-card draw to ${RANKS[b]} — too rough for HJ.`};}
+      if(r<.60){const cs=[mk('T','♠'),mk('9'),mk('7'),mk('2'),mk('T','♥')];return{cards:cs,draws:1,correctAction:'open',reason:`T-9 draw WITH pair blocker (pair of Tens) — HJ can open this. T-9 without blocker: fold.`};}
+      if(r<.75){const cs=[mk('T'),mk('9'),mk('7'),mk('3'),mk(rF(['J','Q','K']))];return{cards:cs,draws:1,correctAction:'fold',reason:`T-9 draw WITHOUT pair blocker — HJ folds this. Need pair blocker to open 10-9.`};}
+      return{cards:uniq(5,['2','3','4','5','6','7','8','9','T','J']),draws:2,correctAction:'fold',reason:`Too rough for HJ — need 1-card draw to T-8 range.`};
     }
-    if(p==='CO') {
-      if(r<0.20) {
-        let cs; let att=0;
-        do{cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T']);att++;}while((hand27Val(cs)>rv('T')||hand27Val(cs)===99)&&att<200);
-        return {cards:cs,draws:0,isOpen:true,reason:`Pat 10-low (including 10-9) — CO opens all pat 10s.`,actions:['open','fold']};
-      }
-      if(r<0.40) {
-        const made=uniqueCards(4,['2','3','4','5','6','7','8','9','T']);
-        const filler=mkCard(randFrom(['J','Q','K']),randSuit());
-        const cs=[...made,filler];
-        const best=Math.max(...made.map(c=>rv(c.r)));
-        const ok=best<=rv('T')&&!hasPair(made);
-        return {cards:cs,draws:1,isOpen:ok,reason:ok?`1-card draw to ${RANKS[best]}-low — CO opens 1-card draws to 10.`:`Too rough.`,actions:['open','fold']};
-      }
-      if(r<0.52) {
-        const cs=[mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('6',randSuit()),mkCard('J','♠'),mkCard('J','♥')];
-        return {cards:cs,draws:2,isOpen:false,reason:`3-4-6-J-J — explicitly too light for CO.`,actions:['open','fold']};
-      }
-      const made=uniqueCards(3,['2','3','4','5','6','7']);
-      const fill=uniqueCards(2,['8','9','T','J'],made.map(c=>c.r));
-      const cs=[...made,...fill];
-      const ok=Math.random()<0.45;
-      return {cards:cs,draws:2,isOpen:ok,reason:ok?`2-card draw with stack pressure from CO — marginal open.`:`2-card draw — needs stack/pressure to open CO. Default fold.`,actions:['open','fold']};
+    if(pos==='CO'){
+      if(r<.20){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9','T']);}while((hi27(cs)>rv('T')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'open',reason:`Pat T-low (incl. 10-9) — CO opens all pat 10s.`};}
+      if(r<.40){const m=uniq(4,['2','3','4','5','6','7','8','9','T']),f=mk(rF(['J','Q','K']));const cs=[...m,f],b=Math.max(...m.map(c=>rv(c.r))),ok=b<=rv('T')&&!hasPair(m);return{cards:cs,draws:1,correctAction:ok?'open':'fold',reason:ok?`1-card draw to ${RANKS[b]}-low — CO opens 1-card draws to 10.`:`Too rough for CO.`};}
+      if(r<.52){const cs=[mk('3'),mk('4'),mk('6'),mk('J','♠'),mk('J','♥')];return{cards:cs,draws:2,correctAction:'fold',reason:`3-4-6-J-J — explicitly too light for CO.`};}
+      const m=uniq(3,['2','3','4','5','6','7']),fill=uniq(2,['8','9','T','J'],m.map(c=>c.r));return{cards:[...m,...fill],draws:2,correctAction:Math.random()<.45?'open':'fold',reason:`Marginal 2-card draw from CO — needs stack pressure. Default fold without it.`};
     }
-    if(p==='BTN') {
-      if(r<0.12) {
-        let cs; let att=0;
-        do{cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T','J']);att++;}while((hand27Val(cs)!==rv('J')||hand27Val(cs)===99)&&att<200);
-        return {cards:cs,draws:0,isOpen:true,reason:`Pat J — BTN opens pat Js (sometimes take 1 card).`,actions:['open','fold']};
-      }
-      if(r<0.27) {
-        const bases=[['3','4','7'],['3','5','7'],['3','6','7'],['4','5','7']];
-        const base=randFrom(bases);
-        const cs=[...base.map((rk,i)=>mkCard(rk,SUITS[i%4])),...uniqueCards(2,['J','Q','K'],base)];
-        return {cards:cs,draws:2,isOpen:true,reason:`2-card draw to a 7 (${base.join('-')}) — BTN opens this.`,actions:['open','fold']};
-      }
-      if(r<0.42) {
-        const bases=[['3','6','8'],['2','7','8'],['4','6','8'],['3','5','8']];
-        const base=randFrom(bases);
-        const cs=[...base.map((rk,i)=>mkCard(rk,SUITS[i%4])),...uniqueCards(2,['9','T','J','Q'],base)];
-        return {cards:cs,draws:2,isOpen:true,reason:`2-card draw to an 8 (${base.join('-')}) — BTN opens this.`,actions:['open','fold']};
-      }
-      if(r<0.54) {
-        const cs=[mkCard('8',randSuit()),mkCard('6',randSuit()),mkCard('3',randSuit()),mkCard(randFrom(['J','Q']),randSuit()),mkCard(randFrom(['T','K']),randSuit())];
-        return {cards:cs,draws:2,isOpen:false,reason:`8-6-3 without an extra low card — fold (aggressive BB reshoving). Need 8-6-3 + extra 8 or low card to open.`,actions:['open','fold']};
-      }
-      if(r<0.65) {
-        const cs=[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('9',randSuit()),mkCard(randFrom(['J','Q']),randSuit()),mkCard(randFrom(['T','K']),randSuit())];
-        return {cards:cs,draws:2,isOpen:false,reason:`2-card draw to a 9 (2-3-9) — explicitly too loose even for BTN.`,actions:['open','fold']};
-      }
-      if(r<0.80) {
-        const made=uniqueCards(4,['2','3','4','5','6','7','8','T']);
-        const filler=mkCard(randFrom(['J','Q','K']),randSuit());
-        const cs=[...made,filler];
-        const best=Math.max(...made.map(c=>rv(c.r)));
-        const ok=best<=rv('T')&&!hasPair(made);
-        return {cards:cs,draws:1,isOpen:ok,reason:ok?`1-card draw to ${RANKS[best]}-low from BTN — opens.`:`Too rough.`,actions:['open','fold']};
-      }
-      const cs=[mkCard('4',randSuit()),mkCard(randFrom(['2','3']),randSuit()),mkCard('7',randSuit()),mkCard(randFrom(['J','Q']),randSuit()),mkCard(randFrom(['T','K']),randSuit())];
-      return {cards:cs,draws:2,isOpen:true,reason:`4-7 draw — BTN explicitly opens this.`,actions:['open','fold']};
+    if(pos==='BTN'){
+      if(r<.12){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9','T','J']);}while((hi27(cs)!==rv('J')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'open',reason:`Pat J — BTN opens pat Js (sometimes take 1).`};}
+      if(r<.27){const b=rF([['3','4','7'],['3','5','7'],['3','6','7'],['4','5','7']]);return{cards:[...b.map((k,i)=>mk(k,SUITS[i%4])),...uniq(2,['J','Q','K'],b)],draws:2,correctAction:'open',reason:`2-card draw to a 7 (${b.join('-')}) — BTN opens this.`};}
+      if(r<.42){const b=rF([['3','6','8'],['2','7','8'],['4','6','8'],['3','5','8']]);return{cards:[...b.map((k,i)=>mk(k,SUITS[i%4])),...uniq(2,['9','T','J','Q'],b)],draws:2,correctAction:'open',reason:`2-card draw to an 8 (${b.join('-')}) — BTN opens this.`};}
+      if(r<.54){return{cards:[mk('8'),mk('6'),mk('3'),mk(rF(['J','Q'])),mk(rF(['T','K']))],draws:2,correctAction:'fold',reason:`8-6-3 without extra low card — fold. Aggressive BB reshoving. Need 8-6-3 + extra 8 or low.`};}
+      if(r<.65){return{cards:[mk('2'),mk('3'),mk('9'),mk(rF(['J','Q'])),mk(rF(['T','K']))],draws:2,correctAction:'fold',reason:`2-card draw to a 9 (2-3-9) — too loose even for BTN.`};}
+      if(r<.80){const m=uniq(4,['2','3','4','5','6','7','8','T']),f=mk(rF(['J','Q','K']));const cs=[...m,f],b=Math.max(...m.map(c=>rv(c.r))),ok=b<=rv('T')&&!hasPair(m);return{cards:cs,draws:1,correctAction:ok?'open':'fold',reason:ok?`1-card draw to ${RANKS[b]}-low from BTN — open.`:`Too rough for BTN.`};}
+      return{cards:[mk('4'),mk(rF(['2','3'])),mk('7'),mk(rF(['J','Q'])),mk(rF(['T','K']))],draws:2,correctAction:'open',reason:`4-7 draw — BTN explicitly opens this.`};
     }
-    if(p==='SB') {
-      if(r<0.25) {
-        const cs=[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('6',randSuit()),mkCard('K',randSuit())];
-        return {cards:cs,draws:1,isOpen:true,reason:`2-3-4-6-K — classic SB hand: too strong to shove, open 2.5–3.2x.`,actions:['open','fold']};
-      }
-      if(r<0.55) {
-        let cs; let att=0;
-        do{cs=uniqueCards(5,['2','3','4','5','6','7','8','9','T']);att++;}while((hand27Val(cs)>rv('9')||hand27Val(cs)===99)&&att<200);
-        return {cards:cs,draws:0,isOpen:true,reason:`Strong pat from SB — raise 3–3.5x vs 21bb+. Vs ~10bb shove only.`,actions:['open','fold']};
-      }
-      const made=uniqueCards(4,['2','3','4','5','6','7','8','9']);
-      const filler=mkCard(randFrom(['T','J','Q']),randSuit());
-      const cs=[...made,filler];
-      const best=Math.max(...made.map(c=>rv(c.r)));
-      return {cards:cs,draws:1,isOpen:best<=rv('8'),reason:best<=rv('8')?`1-card draw to ${RANKS[best]} from SB — playable.`:`1-card draw to ${RANKS[best]} from SB — too thin without stack leverage.`,actions:['open','fold']};
+    if(pos==='SB'){
+      if(r<.25){return{cards:[mk('2'),mk('3'),mk('4'),mk('6'),mk('K')],draws:1,correctAction:'open',reason:`2-3-4-6-K — SB classic: too strong to shove, open 2.5–3.2x.`};}
+      if(r<.55){let cs;let a=0;do{cs=uniq(5,['2','3','4','5','6','7','8','9','T']);}while((hi27(cs)>rv('9')||hi27(cs)===99)&&a++<200);return{cards:cs,draws:0,correctAction:'open',reason:`Strong pat from SB — raise 3–3.5x vs 21bb+.`};}
+      const m=uniq(4,['2','3','4','5','6','7','8','9']),f=mk(rF(['T','J','Q']));const cs=[...m,f],b=Math.max(...m.map(c=>rv(c.r)));return{cards:cs,draws:1,correctAction:b<=rv('8')?'open':'fold',reason:b<=rv('8')?`1-card draw to ${RANKS[b]} from SB — playable.`:`1-card draw to ${RANKS[b]} from SB — too thin.`};
     }
   }
-  if(m==='defend') {
-    if(p==='MP/BTN') {
-      if(r<0.35) {
-        const made=uniqueCards(4,['2','3','4','5','6','7','8','9']);
-        const fill=mkCard(randFrom(['T','J','Q']),randSuit());
-        const cs=[...made,fill];
-        const best=Math.max(...made.map(c=>rv(c.r)));
-        const ok=best<=rv('9')&&!hasPair(made);
-        return {cards:cs,draws:1,context:'Facing EP open — call or fold?',isOpen:ok,reason:ok?`1-card draw to ${RANKS[best]} vs EP open — call. Do NOT 3-bet 1-card draws vs EP.`:`1-card draw too weak to call EP.`,actions:['call','fold']};
-      }
-      if(r<0.55) {
-        const cs=[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard(randFrom(['7','8']),randSuit()),mkCard(randFrom(['J','Q']),randSuit())];
-        return {cards:cs,draws:2,context:'Facing EP open — call or fold?',isOpen:true,reason:`2-3-4-7 or 2-3-4-8 vs EP open — call these 2-card draws.`,actions:['call','fold']};
-      }
-      const made=uniqueCards(3,['2','3','4','5','6','7','8']);
-      const fill=uniqueCards(2,['9','T','J'],made.map(c=>c.r));
-      const cs=[...made,...fill];
-      return {cards:cs,draws:2,context:'Facing EP open — call or fold?',isOpen:false,reason:`Rough 2-card draw vs EP — fold. EP range is too strong.`,actions:['call','fold']};
-    }
-    if(p==='BB') {
-      const openSize=r<0.4?'min-raise':r<0.7?'2.5-3x':'4x+';
-      const sub=Math.random();
-      if(openSize==='min-raise') {
-        if(sub<0.4) {
-          const cs=[mkCard('3',randSuit()),mkCard('5',randSuit()),mkCard('6',randSuit()),mkCard(randFrom(['J','Q']),randSuit()),mkCard(randFrom(['T','K']),randSuit())];
-          return {cards:cs,draws:2,context:`Facing ${openSize} open from CO/BTN`,isOpen:true,reason:`3-5-6 vs min-raise — mandatory BB defend, take 2.`,actions:['call','fold']};
-        }
-        if(sub<0.7) {
-          const cs=[mkCard('2','♠'),mkCard('2','♥'),mkCard('3',randSuit()),mkCard('7',randSuit()),mkCard(randFrom(['J','Q']),randSuit())];
-          return {cards:cs,draws:2,context:`Facing ${openSize} open`,isOpen:true,reason:`2-3-7 with extra deuce vs min-raise — defend. Pair blocker adds value.`,actions:['call','fold']};
-        }
-        const cs=uniqueCards(5,['7','8','9','T','J','Q','K']);
-        return {cards:cs,draws:3,context:`Facing ${openSize} open`,isOpen:false,reason:`Rough hand vs min-raise — fold.`,actions:['call','fold']};
-      }
-      if(openSize==='2.5-3x') {
-        if(sub<0.4) {
-          const made=uniqueCards(4,['2','3','4','5','6','7','8','9']);
-          const fill=mkCard(randFrom(['T','J','Q']),randSuit());
-          const cs=[...made,fill];
-          const best=Math.max(...made.map(c=>rv(c.r)));
-          return {cards:cs,draws:1,context:`Facing ${openSize} open`,isOpen:true,reason:`1-card draw to ${RANKS[best]} vs 2.5–3x — BB calls 1-card draws.`,actions:['call','fold']};
-        }
-        const made=uniqueCards(3,['2','3','4','5','6','7']);
-        const fill=uniqueCards(2,['9','T','J','Q'],made.map(c=>c.r));
-        const cs=[...made,...fill];
-        const hasBlocker=made.filter(c=>rv(c.r)<=rv('3')).length>=1;
-        return {cards:cs,draws:2,context:`Facing ${openSize} open`,isOpen:hasBlocker,reason:hasBlocker?`2-card draw with low blocker vs 2.5–3x — defend.`:`2-card draw without strong blockers vs 2.5–3x — fold.`,actions:['call','fold']};
-      }
-      // 4x+
-      if(sub<0.5) {
-        const made=uniqueCards(4,['2','3','4','5','6','7','8','9']);
-        const fill=mkCard(randFrom(['T','J','Q']),randSuit());
-        const cs=[...made,fill];
-        const best=Math.max(...made.map(c=>rv(c.r)));
-        const ok=best<=rv('8')&&!hasPair(made);
-        return {cards:cs,draws:1,context:`Facing ${openSize} open`,isOpen:ok,reason:ok?`1-card draw to ${RANKS[best]} vs 4x+ — call or 4-bet.`:`1-card draw too rough vs 4x+.`,actions:['call','fold']};
-      }
-      const made=uniqueCards(3,['2','3','4','5','6','7']);
-      const fill=uniqueCards(2,['9','T','J','Q'],made.map(c=>c.r));
-      const cs=[...made,...fill];
-      return {cards:cs,draws:2,context:`Facing ${openSize} open`,isOpen:false,reason:`2-card draw vs 4x+ — fold. No calling range taking 2 vs 4.5x.`,actions:['call','fold']};
-    }
-  }
-  if(m==='threebet') {
-    const choices=[
-      {cards:[mkCard('3','♠'),mkCard('3','♥'),mkCard('3','♦'),mkCard('7','♣'),mkCard('7','♠')],draws:0,context:'Should you 3-bet or fold this vs CO/BTN open?',isOpen:true,reason:`3-3-3-7-7 — strong snow candidate vs CO/BTN. 3-bet 3.5–4.5x.`},
-      {cards:[mkCard('J','♠'),mkCard('9','♦'),mkCard('7','♣'),mkCard('5','♥'),mkCard('4','♠')],draws:1,context:'Facing CO open from BTN — 3-bet?',isOpen:true,reason:`1-card draw to 9-7 from BTN vs CO — 3-bet with 1-card draws.`},
-      {cards:[mkCard('7','♠'),mkCard('6','♦'),mkCard('2','♣'),mkCard('1','♥'),mkCard('1','♠')],draws:0,context:'7-6-2 with 1 pair — 3-bet snow or fold?',isOpen:false,reason:`7-6-2 with 1 blocker — over-snow. 2-2-5-7-7 or 3-3-3-7-7 is better.`},
-      {cards:[mkCard('4','♠'),mkCard('5','♥'),mkCard('6','♦'),mkCard('6','♣'),mkCard('Q','♠')],draws:0,context:'Facing BTN open from SB — snow or fold?',isOpen:true,reason:`4-5-6-6-Q — easy snow candidate vs wide BTN. 3.5–4.5x.`},
-      {cards:[mkCard('2','♠'),mkCard('2','♥'),mkCard('5','♦'),mkCard('7','♣'),mkCard('7','♠')],draws:0,context:'2-2-5-7-7 vs wide BTN open — snow?',isOpen:false,reason:`2-2-5-7-7 — over-snow. 3-3-3-7-7 is much better.`},
+  // ── Vs an Open ──
+  if(mode==='vsopen'){
+    const scenarios=[
+      // call scenarios
+      {cards:[mk('J'),mk('9'),mk('7'),mk('Q','♠'),mk('K','♥')],draws:1,context:'Facing EP open (you are MP/BTN)',correctAction:'call',reason:`J-9-7 1-card draw vs EP open — call. Do NOT raise 1-card draws vs EP. Take 1.`},
+      {cards:[mk('2'),mk('3'),mk('4'),mk('7'),mk('Q')],draws:2,context:'Facing EP open',correctAction:'call',reason:`2-3-4-7 vs EP open — call these 2-card draws.`},
+      {cards:[mk('2'),mk('3'),mk('4'),mk('8'),mk('Q')],draws:2,context:'Facing EP open',correctAction:'call',reason:`2-3-4-8 vs EP open — call.`},
+      // raise scenarios
+      {cards:[mk('9'),mk('8'),mk('6'),mk('5'),mk('5','♥')],draws:1,context:'Facing BTN open (you are SB)',correctAction:'raise',reason:`9-8-6-5-5 vs BTN — 3-bet/reshove from SB. Pair blocker makes this a massive reshove.`},
+      {cards:[mk('3'),mk('3','♥'),mk('3','♦'),mk('7'),mk('7','♥')],draws:0,context:'Facing CO/BTN open',correctAction:'raise',reason:`3-3-3-7-7 — snow hand, raise/3-bet. Strong snow candidate.`},
+      {cards:[mk('4'),mk('5'),mk('6'),mk('6','♥'),mk('Q')],draws:0,context:'Facing CO/BTN open',correctAction:'raise',reason:`4-5-6-6-Q — easy snow, raise 3.5–4.5x.`},
+      {cards:[mk('9'),mk('8'),mk('7'),mk('J'),mk('K')],draws:1,context:'Facing CO/BTN open (you are BB/SB)',correctAction:'raise',reason:`Strong 1-card draw vs wide CO/BTN — raise from the blinds.`},
+      // fold scenarios
+      {cards:[mk('7'),mk('6'),mk('2'),mk('J'),mk('Q')],draws:0,context:'Facing open — snow or fold?',correctAction:'fold',reason:`7-6-2 with 1 blocker — over-snow. 3-3-3-7-7 or 4-5-6-6-Q are better snow hands.`},
+      {cards:[mk('2'),mk('2','♥'),mk('5'),mk('7'),mk('7','♥')],draws:0,context:'Facing CO/BTN open — snow?',correctAction:'fold',reason:`2-2-5-7-7 — over-snow. Much worse than 3-3-3-7-7.`},
+      {cards:[mk('5'),mk('6'),mk('8'),mk('J'),mk('Q')],draws:2,context:'Facing EP open',correctAction:'fold',reason:`Rough 2-card draw vs tight EP — fold.`},
+      {cards:[mk('3'),mk('5'),mk('6'),mk('J'),mk('Q')],draws:2,context:'Facing EP open (MP/BTN)',correctAction:'fold',reason:`3-5-6 type 2-card draw vs EP — fold from MP/BTN. Call 2-3-4-7, 2-3-4-8 only.`},
     ];
-    const c=randFrom(choices);
-    return {...c, actions:['threebet','fold']};
+    return rF(scenarios);
   }
-  if(m==='bbdefend') {
-    return gen27SD('defend','BB');
+  // ── BB Defense ──
+  if(mode==='bbdefend'){
+    const openSize=Math.random()<.33?'min-raise':Math.random()<.5?'2.5-3x':'4x+';
+    const s=Math.random();
+    if(openSize==='min-raise'){
+      if(s<.35) return{cards:[mk('3'),mk('5'),mk('6'),mk('J'),mk('Q')],draws:2,context:`Facing ${openSize} open`,correctAction:'call',reason:`3-5-6 vs min-raise — mandatory BB defend, take 2.`};
+      if(s<.65) return{cards:[mk('2','♠'),mk('2','♥'),mk('3'),mk('7'),mk('J')],draws:2,context:`Facing ${openSize} open`,correctAction:'call',reason:`2-3-7 with extra deuce vs min-raise — defend. Pair blocker helps.`};
+      return{cards:uniq(5,['7','8','9','T','J','Q','K']),draws:3,context:`Facing ${openSize} open`,correctAction:'fold',reason:`Rough hand vs min-raise — fold.`};
+    }
+    if(openSize==='2.5-3x'){
+      if(s<.4){const m=uniq(4,['2','3','4','5','6','7','8','9']),f=mk(rF(['T','J','Q']));const b=Math.max(...m.map(c=>rv(c.r)));return{cards:[...m,f],draws:1,context:`Facing ${openSize} open`,correctAction:'call',reason:`1-card draw to ${RANKS[b]} vs 2.5–3x — call.`};}
+      const m=uniq(3,['2','3','4','5','6','7']),fill=uniq(2,['9','T','J','Q'],m.map(c=>c.r));const bl=m.filter(c=>rv(c.r)<=rv('3')).length;return{cards:[...m,...fill],draws:2,context:`Facing ${openSize} open`,correctAction:bl>=1?'call':'fold',reason:bl>=1?`2-card draw with blocker vs 2.5–3x — call.`:`2-card draw without strong blocker vs 2.5–3x — fold.`};
+    }
+    // 4x+
+    if(s<.5){const m=uniq(4,['2','3','4','5','6','7','8','9']),f=mk(rF(['T','J','Q']));const b=Math.max(...m.map(c=>rv(c.r))),ok=b<=rv('8')&&!hasPair(m);return{cards:[...m,f],draws:1,context:`Facing ${openSize} open`,correctAction:ok?'call':'fold',reason:ok?`1-card draw to ${RANKS[b]} vs 4x+ — call or 4-bet.`:`1-card draw too rough vs 4x+ open.`};}
+    const m=uniq(3,['2','3','4','5','6','7']),fill=uniq(2,['9','T','J','Q'],m.map(c=>c.r));return{cards:[...m,...fill],draws:2,context:`Facing ${openSize} open`,correctAction:'fold',reason:`2-card draw vs 4x+ — fold. No calling range taking 2 vs 4.5x.`};
   }
-  return {cards:uniqueCards(5,['2','3','4','5','6','7','8','9']),draws:1,isOpen:false,reason:'Sample hand',actions:['open','fold']};
 }
 
-// ─ 2-7 Triple Draw ──────────────────────────────────────────────
-function gen27TD(m,p) {
-  const r=Math.random();
-  if(m==='open') {
-    const premiumEP=[
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit())],draws:1,isOpen:true,reason:`2-3-4-7: Premium 1-card 7 draw — always open EP+.`},
-      {cards:[mkCard('2',randSuit()),mkCard('5',randSuit()),mkCard('6',randSuit()),mkCard('7',randSuit()),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`2-5-6-7: Strong 1-card 7 draw — EP open.`},
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`2-3-4-5: Straight draw to wheel — EP open (unlike single draw).`},
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('8',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`2-3-8: 2-card draw with two low blockers — EP open.`},
-      {cards:[mkCard('2',randSuit()),mkCard('5',randSuit()),mkCard('8',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`2-5-8: 2-card draw to 8 with deuce — EP open.`},
-    ];
-    const coExtra=[
-      {cards:[mkCard('2',randSuit()),mkCard('7',randSuit()),mkCard('8',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`2-7-8: CO adds 278 to opening range.`},
-      {cards:[mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('7',randSuit()),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`3-4-5-7: CO opens 3457 type hands.`},
-      {cards:[mkCard('2',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit()),mkCard('K',randSuit())],draws:2,isOpen:true,reason:`2-7: CO opens 27 (one of CO+ additions).`},
-    ];
-    const btnExtra=[
-      {cards:[mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`3-4-5: BTN adds 345 to opening range.`},
-      {cards:[mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`4-5-7: BTN opens 457, 458, 467, 468.`},
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit()),mkCard('K',randSuit())],draws:2,isOpen:true,reason:`2-3: BTN opens 23–26 range.`},
-    ];
-    const folds=[
-      {cards:[mkCard('5',randSuit()),mkCard('6',randSuit()),mkCard('9',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:false,reason:`5-6-9: No low anchor cards — fold from all positions.`},
-      {cards:[mkCard('9',randSuit()),mkCard('8',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:false,reason:`9-8-7: 3-card draw to rough 9 — often a fold even in triple draw.`},
-    ];
-    if(p==='EP'||p==='HJ') {
-      const pool=[...premiumEP,...folds];
-      const h=randFrom(pool);
-      if(p==='HJ' && r<0.3) {
-        const hjExtra={cards:[mkCard('2',randSuit()),mkCard('6',randSuit()),mkCard('8',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`2-6-8: HJ adds 268 to opening range.`};
-        return {...hjExtra,actions:['open','fold']};
-      }
-      return {...h,actions:['open','fold']};
-    }
-    if(p==='CO') {
-      const pool=[...premiumEP,...coExtra,...folds];
-      return {...randFrom(pool),actions:['open','fold']};
-    }
-    if(p==='BTN') {
-      const pool=[...premiumEP,...coExtra,...btnExtra,...folds];
-      return {...randFrom(pool),actions:['open','fold']};
-    }
-  }
-  if(m==='defend') {
-    const scenarios=[
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,context:'BTN facing CO open',isOpen:true,reason:`2-3-4 vs CO open — 3-bet this from BTN.`},
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,context:'BTN facing CO open',isOpen:true,reason:`2-3-7 with blockers — 3-bet vs CO.`},
-      {cards:[mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,context:'BTN facing CO open — call or fold?',isOpen:false,reason:`4-5-7 WITHOUT extra low blocker — fold vs CO.`},
-      {cards:[mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('7',randSuit()),mkCard('2',randSuit()),mkCard('Q',randSuit())],draws:2,context:'BTN facing CO open',isOpen:true,reason:`4-5-7 WITH extra low blocker (2) — 3-bet vs CO.`},
-    ];
-    return {...randFrom(scenarios),actions:['call','fold']};
-  }
-  if(m==='threebet') {
-    const scenarios=[
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('5',randSuit()),mkCard('Q',randSuit())],draws:1,context:'SB facing BTN open',isOpen:true,reason:`2-3-4-5 + extra 4 from SB — 3-bet, take 1.`},
-      {cards:[mkCard('2',randSuit()),mkCard('3',randSuit()),mkCard('8',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,context:'BB facing BTN open — 3-bet?',isOpen:true,reason:`2-3-8 with 2 blockers — BB 3-bets if BTN is loose.`},
-      {cards:[mkCard('3',randSuit()),mkCard('4',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit())],draws:2,context:'BTN facing CO open',isOpen:true,reason:`3-4-7 — BTN always 3-bets this vs CO.`},
-    ];
-    return {...randFrom(scenarios),actions:['threebet','fold']};
-  }
-  if(m==='bbdefend') {
-    const scenarios=[
-      {cards:[mkCard('6',randSuit()),mkCard('4',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit()),mkCard('K',randSuit())],draws:2,context:'BB facing SB open',isOpen:true,reason:`6-4 vs SB — defend for sure.`},
-      {cards:[mkCard('6',randSuit()),mkCard('5',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit()),mkCard('K',randSuit())],draws:2,context:'BB facing SB open',isOpen:true,reason:`6-5 vs SB — maybe defend.`},
-      {cards:[mkCard('8',randSuit()),mkCard('7',randSuit()),mkCard('J',randSuit()),mkCard('Q',randSuit()),mkCard('K',randSuit())],draws:2,context:'BB facing BTN open — extra 8 blocker?',isOpen:true,reason:`Extra 8 blocker vs BTN — 3-bet if BTN is loose.`},
-    ];
-    return {...randFrom(scenarios),actions:['call','fold']};
-  }
-  return {cards:uniqueCards(5,['2','3','4','5','6','7']),draws:2,isOpen:true,reason:'Sample',actions:['open','fold']};
-}
-
-// ─ Badugi ────────────────────────────────────────────────────────
-function genBadugi(m,p) {
-  const r=Math.random();
-  function badCard(rank,suitIdx){return mkCard(rank,SUITS[suitIdx%4]);}
-  function badDesc(cs){
-    const suitSet=new Set(cs.map(c=>c.s));
-    const rankSet=new Set(cs.map(c=>c.r));
-    const n=Math.min(suitSet.size,rankSet.size);
-    const ranks=[...rankSet].sort((a,b)=>rv(a)-rv(b));
-    return `${n}-card badugi: ${ranks.join('-')}`;
-  }
-  if(m==='open') {
-    const scenarios={
+// ── 2-7 Triple Draw ──────────────────────────────────────────────
+function h27TD(mode,pos){
+  if(mode==='open'){
+    const byPos={
       'EP':[
-        {cards:[badCard('A',0),badCard('2',1),badCard('3',2),badCard('J',3),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`A-2-3 1-card badugi draw — EP opens strong 1-card draws down to ~A-3-7.`},
-        {cards:[badCard('A',0),badCard('2',1),badCard('3',2),badCard('4',3)],draws:0,isOpen:true,reason:`A-2-3-4 badugi — pat badugi, always open EP+.`},
-        {cards:[badCard('J',0),badCard('2',1),badCard('3',2),badCard('4',3)],draws:0,isOpen:true,reason:`J-badugi — about the weakest pat hand to open EP.`},
-        {cards:[badCard('Q',0),badCard('2',1),badCard('3',2),badCard('4',3)],draws:0,isOpen:false,reason:`Q-badugi — fold from EP unless breakable.`},
-        {cards:[badCard('7',0),badCard('6',1),badCard('3',2),mkCard('K',randSuit())],draws:1,isOpen:false,reason:`7-6-3 rough draw — explicitly fold from EP. No rough 7+ draws.`},
-        {cards:[badCard('A',0),badCard('4',1),badCard('8',2),mkCard('J',randSuit())],draws:1,isOpen:false,reason:`A-4-8 — too rough for EP. No 2-card draws from EP.`},
-      ],
-      'MP (LJ/HJ)':[
-        {cards:[badCard('A',0),badCard('4',1),badCard('7',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`A-4-7 smooth draw — MP adds smooth 7-8 draws.`},
-        {cards:[badCard('2',0),badCard('3',1),badCard('7',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`2-3-7 — MP opens this.`},
-        {cards:[badCard('Q',0),badCard('2',1),badCard('3',2),badCard('4',3)],draws:0,isOpen:true,reason:`Q-badugi breakable — MP opens breakable Q-badugis.`},
-        {cards:[badCard('A',0),badCard('2',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:true,reason:`A-2 with blockers — MP opens some 2-card draws with A-2 blockers.`},
-        {cards:[badCard('9',0),badCard('6',1),badCard('5',2),mkCard('K',randSuit())],draws:1,isOpen:false,reason:`9-6-5 rough draw — still fold rough 9+ draws from MP.`},
-      ],
-      'CO':[
-        {cards:[badCard('A',0),badCard('3',1),badCard('8',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`A-3-8 1-card draw — CO opens most 1-card draws (all 3-card 8s).`},
-        {cards:[badCard('8',0),badCard('7',1),badCard('5',2),mkCard('K',randSuit())],draws:1,isOpen:false,reason:`8-7-5 rough 1-card draw — fold weakest 1-card draws (8-7-6 type) from CO.`},
-        {cards:[badCard('9',0),badCard('3',1),badCard('2',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`9-3-2 smooth 9-draw — marginal open from CO.`},
-      ],
-      'BTN':[
-        {cards:[badCard('8',0),badCard('7',1),badCard('5',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`8-7-5 rough 1-card draw — BTN opens nearly ALL 1-card draws including rough ones.`},
-        {cards:[badCard('9',0),badCard('7',1),badCard('2',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`9-7-2 rough draw — BTN opens this vs weak opponents.`},
-        {cards:[badCard('2',0),badCard('5',1),badCard('7',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`D2-5-7 with blocker — standard BTN open.`},
-      ],
-      'SB':[
-        {cards:[badCard('A',0),badCard('4',1),badCard('7',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`A-4-7 — SB raises all 1-card draws.`},
-        {cards:[badCard('A',0),badCard('4',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,isOpen:false,reason:`Naked A-4 — SB limps 2-card draws, doesn't raise.`},
-        {cards:[badCard('3',0),badCard('4',1),badCard('8',2),mkCard('K',randSuit())],draws:1,isOpen:true,reason:`3-4-8 — SB raises and draws 1.`},
-      ],
-    };
-    const pool=scenarios[p]||scenarios['EP'];
-    return {...randFrom(pool),actions:['open','fold']};
-  }
-  if(m==='defend') {
-    const scenarios=[
-      {cards:[badCard('A',0),badCard('2',1),badCard('3',2),mkCard('K',randSuit())],draws:1,context:'EP open — call or 3-bet?',isOpen:true,reason:`A-2-3 vs EP — CALL (don't 3-bet vs EP). Keeps range uncapped.`},
-      {cards:[badCard('A',0),badCard('3',1),badCard('6',2),mkCard('K',randSuit())],draws:1,context:'CO open from BTN',isOpen:true,reason:`A-3-6 1-card draw vs CO — call or 3-bet.`},
-      {cards:[badCard('3',0),badCard('4',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,context:'CO open from BB',isOpen:true,reason:`3-4 vs CO open — BB defends 3-4. Fold 3-5 and weaker.`},
-      {cards:[badCard('3',0),badCard('5',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,context:'CO open from BB',isOpen:false,reason:`3-5 vs CO — fold. 3-5 and weaker fold vs CO.`},
-      {cards:[badCard('A',0),badCard('5',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,context:'CO open from BB',isOpen:true,reason:`A-5 vs CO open — BB defends A-5.`},
-    ];
-    return {...randFrom(scenarios),actions:['call','fold']};
-  }
-  if(m==='threebet') {
-    const scenarios=[
-      {cards:[badCard('A',0),badCard('2',1),badCard('5',2),mkCard('K',randSuit())],draws:1,context:'Facing HJ/LJ open — 3-bet?',isOpen:true,reason:`A-2-5 vs HJ — 3-bet all 1-card draws vs HJ/LJ.`},
-      {cards:[badCard('A',0),badCard('2',1),badCard('3',2),mkCard('K',randSuit())],draws:1,context:'Facing EP open — 3-bet or call?',isOpen:false,reason:`A-2-3 vs EP — CALL, don't 3-bet. 3-betting caps your calling range vs EP.`},
-      {cards:[badCard('3',0),badCard('4',1),badCard('6',2),mkCard('K',randSuit())],draws:1,context:'Facing BTN open from BB',isOpen:true,reason:`3-4-6 vs BTN — 3-bet everything from blinds vs BTN (widest range).`},
-      {cards:[badCard('2',0),badCard('3',1),badCard('7',2),mkCard('K',randSuit())],draws:1,context:'Facing BTN open from BB',isOpen:true,reason:`2-3-7 vs BTN — 3-bet all 1-card draws including this.`},
-    ];
-    return {...randFrom(scenarios),actions:['threebet','fold']};
-  }
-  if(m==='bbdefend') {
-    const scenarios=[
-      {cards:[badCard('A',0),badCard('2',1),badCard('4',2),mkCard('K',randSuit())],draws:1,context:'Facing EP open from BB',isOpen:true,reason:`A-2-4 vs EP — call for balance. All 1-card draws call vs EP.`},
-      {cards:[badCard('K',0),badCard('Q',1),badCard('2',2),badCard('3',3)],draws:0,context:'Facing tight EP open from BB',isOpen:false,reason:`K/Q badugi vs tight EP + good players — fold.`},
-      {cards:[badCard('A',0),badCard('4',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,context:'Facing EP open from BB',isOpen:true,reason:`A-4 2-card draw vs EP — defend for 1 bet.`},
-      {cards:[badCard('D',0)||badCard('2',0),badCard('5',1),badCard('7',2),mkCard('K',randSuit())],draws:1,context:'Facing HJ open from BB — defend?',isOpen:false,reason:`D2-5-7 vs HJ — close to fold. D2-6 is definitely a fold.`},
-      {cards:[badCard('3',0),badCard('4',1),mkCard('K',randSuit()),mkCard('Q',randSuit())],draws:2,context:'Facing CO open from BB',isOpen:true,reason:`3-4 vs CO — BB defends. 3-bet all 1-card draws vs CO.`},
-    ];
-    return {...randFrom(scenarios),actions:['call','fold']};
-  }
-  return {cards:[badCard('A',0),badCard('2',1),badCard('3',2),badCard('4',3)],draws:0,isOpen:true,reason:'Sample',actions:['open','fold']};
-}
-
-// ─ Badeucy ──────────────────────────────────────────────────────
-function genBadeucy(m,p) {
-  const scenarios_open=[
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('7','♣'),mkCard('J','♠')],draws:1,isOpen:true,reason:`2-3-4-7 rainbow — EP premium 7 draw. Always open EP+.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('5','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`2-3-4-5 rainbow — straight wheel draw with deuce. EP open.`},
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('5','♦'),mkCard('6','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`3-4-5-6 rainbow — EP opens this.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('8','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,isOpen:true,reason:`2-3-8 rainbow — EP 2-card draw with two low cards.`},
-    {cards:[mkCard('4','♠'),mkCard('5','♥'),mkCard('6','♦'),mkCard('7','♣'),mkCard('K','♠')],draws:1,isOpen:false,reason:`4-5-6-7 rainbow — not in EP range. Too rough without deuce.`},
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('5','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,isOpen:false,reason:`3-4-5: Three to six (CO+ only when rainbow). Fold from EP.`},
-  ];
-  const scenarios_defend=[
-    {cards:[mkCard('4','♠'),mkCard('5','♥'),mkCard('7','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'BB facing CO/BTN open',isOpen:true,reason:`4-5-7 type hands — BB defends even against 3-bet. Key defend hand.`},
-    {cards:[mkCard('5','♠'),mkCard('9','♥'),mkCard('J','♦'),mkCard('Q','♣'),mkCard('K','♠')],draws:3,context:'BB facing open',isOpen:false,reason:`5-9 type hand — too weak. Always fold 5-9.`},
-    {cards:[mkCard('4','♠'),mkCard('7','♥'),mkCard('J','♦'),mkCard('Q','♣'),mkCard('K','♠')],draws:2,context:'BB facing open — 4-7 multi-way?',isOpen:false,reason:`4-7 multi-way without blocker — probably fold. Close but incorrect.`},
-    {cards:[mkCard('5','♠'),mkCard('8','♥'),mkCard('J','♦'),mkCard('Q','♣'),mkCard('K','♠')],draws:2,context:'BB facing BTN open — defend?',isOpen:true,reason:`5-8 — the defending threshold. Can defend heads-up.`},
-    {cards:[mkCard('5','♠'),mkCard('9','♥'),mkCard('2','♦'),mkCard('Q','♣'),mkCard('K','♠')],draws:2,context:'BB facing SB open',isOpen:false,reason:`5-9 — mistake even heads-up. Always fold.`},
-  ];
-  const scenarios_3bet=[
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('7','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'BTN facing CO open',isOpen:true,reason:`3-4-7 — BTN 3-bets all 2-card draws vs CO. 3-4-7 always.`},
-    {cards:[mkCard('4','♠'),mkCard('5','♥'),mkCard('7','♦'),mkCard('2','♣'),mkCard('Q','♠')],draws:2,context:'BTN facing CO open',isOpen:true,reason:`4-5-7 with low blocker (2) — 3-bet vs CO.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('8','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'BB facing BTN open',isOpen:true,reason:`2-3-8 with 2 blockers — BB 3-bets if BTN is loose.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'Can 3-bet for value?',isOpen:true,reason:`2-3-4 with blockers — can 3-bet for value. OOP call reasonable.`},
-  ];
-  if(m==='open') return {...randFrom(scenarios_open),actions:['open','fold']};
-  if(m==='defend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  if(m==='threebet') return {...randFrom(scenarios_3bet),actions:['threebet','fold']};
-  if(m==='bbdefend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  return {cards:uniqueCards(5,['2','3','4','5','6','7']),draws:2,isOpen:true,reason:'Sample',actions:['open','fold']};
-}
-
-// ─ Badacey ──────────────────────────────────────────────────────
-function genBadacey(m,p) {
-  const scenarios_open=[
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('5','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`2-3-4-5 rainbow (Four Wheel Cards) — EP open.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('5','♦'),mkCard('6','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`A-2-5-6 rainbow (Four to a Six with ace) — EP open.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('K','♣'),mkCard('Q','♠')],draws:2,isOpen:true,reason:`A-2-3 rainbow (Three Wheel) — EP open.`},
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('5','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,isOpen:false,reason:`3-4-5 — Three to Six without rainbow. Fold EP, needs rainbow or CO+.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('7','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,isOpen:true,reason:`A-2-7 rainbow — CO adds A27-A57 range.`},
-    {cards:[mkCard('4','♠'),mkCard('6','♥'),mkCard('8','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,isOpen:false,reason:`4-6-8 — not in range. No anchor low card.`},
-  ];
-  const scenarios_defend=[
-    {cards:[mkCard('A','♠'),mkCard('5','♥'),mkCard('7','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'Facing 3-bet with A-5-7',isOpen:true,reason:`A-5-7 vs 3-bet — defend (call). Treat as 2-card draw to A-2-7.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('5','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'BB facing BTN open',isOpen:true,reason:`2-3-5 from BB vs BTN — defend wider vs BTN.`},
-    {cards:[mkCard('3','♠'),mkCard('5','♥'),mkCard('J','♦'),mkCard('Q','♣'),mkCard('K','♠')],draws:2,context:'BB facing CO open',isOpen:false,reason:`3-5 vs CO — fold. 3-5 and 3-6 are folds vs CO.`},
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('J','♦'),mkCard('Q','♣'),mkCard('K','♠')],draws:2,context:'BB facing CO open',isOpen:true,reason:`3-4 vs CO — BB defends 3-4 and A-5.`},
-  ];
-  const scenarios_3bet=[
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('5','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'Strong 2-card hand — 3-bet or flat?',isOpen:true,reason:`2-3-5 strong 2-card hand — 3-bet rather than flat. Flatting reveals hand type.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'SB facing HJ open — 3-bet?',isOpen:true,reason:`2-3-4 from SB vs HJ — 3-bet to over-represent. Especially when BTN just calls.`},
-    {cards:[mkCard('4','♠'),mkCard('5','♥'),mkCard('6','♦'),mkCard('9','♣'),mkCard('Q','♠')],draws:2,context:'Facing wide opener — 3-bet?',isOpen:true,reason:`4-5-6-9 with blockers vs wide opener — consider 3-bet despite bad Badugi draw.`},
-  ];
-  if(m==='open') return {...randFrom(scenarios_open),actions:['open','fold']};
-  if(m==='defend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  if(m==='threebet') return {...randFrom(scenarios_3bet),actions:['threebet','fold']};
-  if(m==='bbdefend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  return {cards:uniqueCards(5,['A','2','3','4','5','6']),draws:2,isOpen:true,reason:'Sample',actions:['open','fold']};
-}
-
-// ─ A-5 Triple Draw ──────────────────────────────────────────────
-function genA5TD(m,p) {
-  const scenarios_open=[
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('4','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`A-2-3-4: Four wheel cards — always open EP+.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('5','♦'),mkCard('6','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`A-2-5-6: Four to a six — EP open.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('K','♣'),mkCard('Q','♠')],draws:2,isOpen:true,reason:`A-2-3: Three wheel cards — EP open.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('6','♦'),mkCard('K','♣'),mkCard('Q','♠')],draws:2,isOpen:true,reason:`A-2-6: EP opens A26, A46, 236, 246, 346.`},
-    {cards:[mkCard('3','♠'),mkCard('5','♥'),mkCard('6','♦'),mkCard('K','♣'),mkCard('Q','♠')],draws:2,isOpen:false,reason:`3-5-6: Building toward 65-low — excluded from EP (reverse implied odds).`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('4','♣'),mkCard('5','♠')],draws:0,isOpen:true,reason:`A-2-3-4-5: Made wheel — always open from any position!`},
-    {cards:[mkCard('A','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('5','♣'),mkCard('6','♠')],draws:0,isOpen:true,reason:`A-3-4-5-6: Pat 6-low — EP opens pat 8s or better.`},
-    {cards:[mkCard('2','♠'),mkCard('3','♥'),mkCard('4','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,isOpen:true,reason:`2-3-4: CO range adds three to a six. (CO open, fold EP)`},
-  ];
-  const scenarios_defend=[
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'Facing EP open — re-raise or call?',isOpen:true,reason:`A-2-3: Premium 2-card draw vs EP — re-raise. A23 is ~55% favorite vs EP range.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('K','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:3,context:'Facing EP open from SB',isOpen:false,reason:`A-2 naked vs tight EP — fold. Re-raise or fold; no calling.`},
-    {cards:[mkCard('A','♠'),mkCard('5','♥'),mkCard('K','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:3,context:'BB facing late position open',isOpen:true,reason:`A-5 vs late position — add to button range when SB raises. Re-raise.`},
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('5','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:2,context:'BB facing CO/BTN open',isOpen:true,reason:`3-4-5: Defend with at least button opening range vs late position.`},
-  ];
-  const scenarios_3bet=[
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('4','♣'),mkCard('K','♠')],draws:1,context:'Facing any open — 3-bet?',isOpen:true,reason:`A-2-3-4: Any pat hand or 1-card draw — re-raise any opener. Worst 1-card draw 3456 has ~58% equity.`},
-    {cards:[mkCard('3','♠'),mkCard('4','♥'),mkCard('5','♦'),mkCard('6','♣'),mkCard('K','♠')],draws:1,context:'Facing any open — 3-bet?',isOpen:true,reason:`3-4-5-6: 1-card draw — re-raise. Even this weak 1-card draw vs A23 has ~58% equity.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('K','♦'),mkCard('J','♣'),mkCard('Q','♠')],draws:3,context:'SB facing tight EP — 3-bet A2?',isOpen:false,reason:`A-2 from SB vs tight EP — fold A2. Too weak vs tight EP range.`},
-  ];
-  if(m==='open') return {...randFrom(scenarios_open),actions:['open','fold']};
-  if(m==='defend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  if(m==='threebet') return {...randFrom(scenarios_3bet),actions:['threebet','fold']};
-  if(m==='bbdefend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  return {cards:uniqueCards(5,['A','2','3','4','5','6']),draws:2,isOpen:true,reason:'Sample',actions:['open','fold']};
-}
-
-// ─ 5-Card Draw ──────────────────────────────────────────────────
-function gen5CD(m,p) {
-  const r=Math.random();
-  if(m==='open') {
-    const scenarios={
-      'UTG':[
-        {cards:[mkCard('K','♠'),mkCard('K','♥'),mkCard('A','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`KK with ace blocker — UTG minimum open.`},
-        {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`AA — always open from any position.`},
-        {cards:[mkCard('Q','♠'),mkCard('Q','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:false,reason:`QQ — fold UTG. Need KK (with ace) or AA from UTG.`},
-        {cards:[mkCard('A','♠'),mkCard('Q','♠'),mkCard('J','♠'),mkCard('T','♠'),mkCard('2','♣')],draws:1,isOpen:true,reason:`Ace-high flush draw — UTG open (table-dependent).`},
-        {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('9','♦'),mkCard('9','♣'),mkCard('3','♠')],draws:1,isOpen:true,reason:`Two pair JJ99 — always open regardless of position.`},
+        {cards:[mk('2'),mk('3'),mk('4'),mk('7'),mk('J')],draws:1,correctAction:'open',reason:`2-3-4-7: Premium 1-card 7 draw — always open EP+.`},
+        {cards:[mk('2'),mk('5'),mk('6'),mk('7'),mk('K')],draws:1,correctAction:'open',reason:`2-5-6-7: Strong 1-card 7 draw — EP open.`},
+        {cards:[mk('2'),mk('3'),mk('4'),mk('5'),mk('K')],draws:1,correctAction:'open',reason:`2-3-4-5 straight draw to wheel — EP open in triple draw (unlike single draw!).`},
+        {cards:[mk('2'),mk('3'),mk('8'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-3-8: 2-card draw with two low blockers — EP open.`},
+        {cards:[mk('2'),mk('5'),mk('8'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-5-8: 2-card draw to 8 with deuce — EP open.`},
+        {cards:[mk('5'),mk('6'),mk('9'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`5-6-9: No low anchor cards — fold all positions.`},
+        {cards:[mk('9'),mk('8'),mk('7'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`9-8-7: 3-card draw to rough 9 — fold EP.`},
+        {cards:[mk('3'),mk('4'),mk('8'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`3-4-8: Not in EP range — needs deuce to open EP. This is a CO+ hand.`},
       ],
       'HJ':[
-        {cards:[mkCard('K','♠'),mkCard('K','♥'),mkCard('J','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`KK — HJ minimum pair open.`},
-        {cards:[mkCard('Q','♠'),mkCard('Q','♥'),mkCard('J','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:false,reason:`QQ — fold HJ. Need KK+ from HJ.`},
-        {cards:[mkCard('A','♠'),mkCard('K','♠'),mkCard('J','♠'),mkCard('T','♠'),mkCard('2','♣')],draws:1,isOpen:true,reason:`A/K-high flush draw — HJ opens these.`},
+        {cards:[mk('2'),mk('6'),mk('8'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-6-8: HJ adds 268 to opening range.`},
+        {cards:[mk('8'),mk('7'),mk('3'),mk('J'),mk('Q')],draws:1,correctAction:'open',reason:`8-7-3: Any 1-card to 87 without straight draw — HJ opens this.`},
+        {cards:[mk('8'),mk('7'),mk('6'),mk('J'),mk('Q')],draws:1,correctAction:'fold',reason:`8-7-6: Straight draw — HJ folds 1-card 87 WITH straight draw.`},
       ],
       'CO':[
-        {cards:[mkCard('Q','♠'),mkCard('Q','♥'),mkCard('J','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`QQ — CO minimum pair open.`},
-        {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('9','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:false,reason:`JJ — fold CO. QQ+ minimum from CO for pairs.`},
-        {cards:[mkCard('K','♠'),mkCard('Q','♠'),mkCard('J','♠'),mkCard('T','♠'),mkCard('2','♣')],draws:1,isOpen:true,reason:`Flush draw Q-high+ — CO opens all flush draws.`},
-        {cards:[mkCard('K','♠'),mkCard('Q','♥'),mkCard('J','♦'),mkCard('T','♣'),mkCard('2','♠')],draws:1,isOpen:true,reason:`K-Q-J-T OESD — CO opens high OESD.`},
-        {cards:[mkCard('A','♠'),mkCard('Q','♥'),mkCard('J','♦'),mkCard('T','♣'),mkCard('2','♠')],draws:1,isOpen:true,reason:`Four broadway cards A-Q-J-T — CO opens this.`},
+        {cards:[mk('2'),mk('7'),mk('8'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-7-8: CO adds 278 to opening range.`},
+        {cards:[mk('3'),mk('4'),mk('5'),mk('7'),mk('K')],draws:1,correctAction:'open',reason:`3-4-5-7: CO opens 3457 type hands.`},
+        {cards:[mk('3'),mk('4'),mk('6'),mk('7'),mk('K')],draws:1,correctAction:'open',reason:`3-4-6-7: CO opens 3467.`},
+        {cards:[mk('2'),mk('7'),mk('J'),mk('Q'),mk('K')],draws:2,correctAction:'open',reason:`2-7: CO opens 27 as a 2-card draw.`},
       ],
       'BTN':[
-        {cards:[mkCard('9','♠'),mkCard('9','♥'),mkCard('J','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`99 — BTN minimum pair (99+).`},
-        {cards:[mkCard('8','♠'),mkCard('8','♥'),mkCard('J','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:false,reason:`88 — fold BTN. 99+ minimum pairs from BTN.`},
-        {cards:[mkCard('7','♠'),mkCard('6','♠'),mkCard('5','♠'),mkCard('4','♠'),mkCard('2','♣')],draws:1,isOpen:true,reason:`All flush draws — BTN opens all flush draws.`},
-        {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('4','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`Four to a wheel — BTN opens low draws too.`},
-        {cards:[mkCard('2','♥'),mkCard('3','♥'),mkCard('5','♠'),mkCard('K','♦'),mkCard('Q','♣')],draws:2,isOpen:true,reason:`Three to a wheel (2-3-5) — BTN opens this.`},
-      ],
-      'SB':[
-        {cards:[mkCard('9','♠'),mkCard('9','♥'),mkCard('J','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`99 — SB opens 99+ OOP.`},
-        {cards:[mkCard('A','♠'),mkCard('K','♠'),mkCard('J','♠'),mkCard('T','♠'),mkCard('2','♣')],draws:1,isOpen:true,reason:`A/K-high flush draw — SB opens A/K-high flush draws only (OOP).`},
-        {cards:[mkCard('7','♠'),mkCard('6','♠'),mkCard('5','♠'),mkCard('4','♠'),mkCard('2','♣')],draws:1,isOpen:false,reason:`Lower flush draw OOP — SB folds lower flush draws.`},
-        {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('9','♦'),mkCard('9','♣'),mkCard('3','♠')],draws:1,isOpen:true,reason:`Two pair — always open from any position.`},
+        {cards:[mk('3'),mk('4'),mk('5'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`3-4-5: BTN adds 345 to range.`},
+        {cards:[mk('4'),mk('5'),mk('7'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`4-5-7: BTN opens 457, 458, 467, 468.`},
+        {cards:[mk('2'),mk('3'),mk('J'),mk('Q'),mk('K')],draws:2,correctAction:'open',reason:`2-3: BTN opens 23–26 range.`},
+        {cards:[mk('4'),mk('6'),mk('8'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`4-6-8: BTN opens 468.`},
+        {cards:[mk('5'),mk('7'),mk('9'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`5-7-9: Too rough even for BTN.`},
       ],
     };
-    const pool=scenarios[p]||scenarios['BTN'];
-    return {...randFrom(pool),actions:['open','fold']};
+    const pool=byPos[pos]||byPos['EP'];
+    return rF(pool);
   }
-  if(m==='defend') {
+  if(mode==='vsopen'){
     const scenarios=[
-      {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'Facing EP open from BTN',isOpen:true,reason:`AA vs EP — call.`},
-      {cards:[mkCard('K','♠'),mkCard('K','♥'),mkCard('Q','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'Facing EP open from BTN',isOpen:false,reason:`KK vs tight EP — fold. EP range is AA or two pair+.`},
-      {cards:[mkCard('A','♠'),mkCard('K','♠'),mkCard('Q','♠'),mkCard('J','♠'),mkCard('2','♣')],draws:1,context:'Facing EP open from MP/CO',isOpen:true,reason:`Ace-high flush draw vs EP — call.`},
-      {cards:[mkCard('Q','♠'),mkCard('Q','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'Facing CO/BTN open from BB',isOpen:true,reason:`QQ+ vs CO/BTN — defend BB.`},
-      {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'Facing CO open from BB',isOpen:false,reason:`JJ vs CO — fold BB. Need QQ+ vs CO.`},
-      {cards:[mkCard('T','♠'),mkCard('T','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'Facing BTN open from BB',isOpen:true,reason:`TT+ vs BTN — defend BB. Need 66+ vs BTN opening wide.`},
+      {cards:[mk('2'),mk('3'),mk('4'),mk('J'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'raise',reason:`2-3-4 vs CO — raise/3-bet from BTN.`},
+      {cards:[mk('2'),mk('3'),mk('7'),mk('J'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'raise',reason:`2-3-7 with blockers — raise vs CO.`},
+      {cards:[mk('4'),mk('5'),mk('7'),mk('2'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'raise',reason:`4-5-7 WITH extra low blocker (2) — raise vs CO.`},
+      {cards:[mk('4'),mk('5'),mk('7'),mk('J'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'fold',reason:`4-5-7 WITHOUT extra low blocker — fold vs CO.`},
+      {cards:[mk('2'),mk('3'),mk('4'),mk('5'),mk('Q')],draws:1,context:'SB facing BTN open',correctAction:'raise',reason:`2-3-4-5 + extra 4 from SB — raise, take 1.`},
+      {cards:[mk('3'),mk('4'),mk('5'),mk('7'),mk('4','♥')],draws:1,context:'SB facing BTN open',correctAction:'raise',reason:`3-4-5-7 + extra 4 from SB — raise, take 1.`},
+      {cards:[mk('3'),mk('4'),mk('7'),mk('J'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'raise',reason:`3-4-7 — BTN always raises this vs CO.`},
+      {cards:[mk('6'),mk('4'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing SB open',correctAction:'call',reason:`6-4 vs SB — BB defends this for sure.`},
+      {cards:[mk('6'),mk('5'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing SB open',correctAction:'call',reason:`6-5 vs SB — maybe defend.`},
+      {cards:[mk('8'),mk('7'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing BTN open — extra 8 blocker',correctAction:'raise',reason:`Extra 8 blocker vs loose BTN — 3-bet.`},
+      {cards:[mk('5'),mk('9'),mk('J'),mk('Q'),mk('K')],draws:3,context:'CO facing HJ open',correctAction:'call',reason:`CO vs HJ — call all 2-card draws to let SB/BB over-call. Fold 3-card draws.`},
+      {cards:[mk('T'),mk('J'),mk('Q'),mk('K'),mk('9')],draws:3,context:'CO facing HJ open',correctAction:'fold',reason:`3-card draw vs HJ — fold. CO calls 2-card draws, folds 3-card draws.`},
     ];
-    return {...randFrom(scenarios),actions:['call','fold']};
+    return rF(scenarios);
   }
-  if(m==='threebet') {
+  if(mode==='bbdefend'){
     const scenarios=[
-      {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('A','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:2,context:'Facing MP open',isOpen:true,reason:`Trips+ vs MP — always 3-bet.`},
-      {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('9','♦'),mkCard('9','♣'),mkCard('3','♠')],draws:1,context:'Facing CO/BTN open',isOpen:true,reason:`Two pair+ vs CO/BTN — 3-bet.`},
-      {cards:[mkCard('A','♠'),mkCard('K','♠'),mkCard('Q','♠'),mkCard('J','♠'),mkCard('2','♣')],draws:1,context:'Facing CO/BTN open',isOpen:true,reason:`Ace-high flush draw vs CO/BTN — 3-bet as semi-bluff.`},
-      {cards:[mkCard('K','♠'),mkCard('K','♥'),mkCard('Q','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'Facing EP open — 3-bet?',isOpen:false,reason:`KK vs EP — don't 3-bet. EP range is AA or two pair+; KK is a call not 3-bet.`},
+      {cards:[mk('6'),mk('4'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing SB open',correctAction:'call',reason:`6-4 vs SB — defend for sure.`},
+      {cards:[mk('6'),mk('5'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing SB open',correctAction:'call',reason:`6-5 vs SB — marginal, but lean defend.`},
+      {cards:[mk('7'),mk('5'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing SB open',correctAction:'fold',reason:`7-5 vs SB — fold. Never defend and take 4 in TD.`},
+      {cards:[mk('8'),mk('6'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing BTN open',correctAction:'raise',reason:`Extra 8 blocker vs loose BTN — 3-bet.`},
+      {cards:[mk('9'),mk('6'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing BTN open',correctAction:'fold',reason:`9-6 vs BTN — too rough, fold.`},
     ];
-    return {...randFrom(scenarios),actions:['threebet','fold']};
+    return rF(scenarios);
   }
-  if(m==='bbdefend') {
+}
+
+// ── Badugi ───────────────────────────────────────────────────────
+function hBadugi(mode,pos){
+  function bc(r,si){return mk(r,SUITS[si%4]);}
+  if(mode==='open'){
+    const byPos={
+      'EP':[
+        {cards:[bc('A',0),bc('2',1),bc('3',2),bc('J',3),mk('K')],draws:1,correctAction:'open',reason:`A-2-3 1-card draw — EP opens strong draws down to ~A-3-7.`},
+        {cards:[bc('A',0),bc('2',1),bc('3',2),bc('4',3)],draws:0,correctAction:'open',reason:`A-2-3-4 pat badugi — always open.`},
+        {cards:[bc('J',0),bc('2',1),bc('3',2),bc('4',3)],draws:0,correctAction:'open',reason:`J-badugi — weakest pat hand to open from EP.`},
+        {cards:[bc('Q',0),bc('2',1),bc('3',2),bc('4',3)],draws:0,correctAction:'fold',reason:`Q-badugi (unbreakable) — fold EP. Fold Q/K badugis unless breakable.`},
+        {cards:[bc('7',0),bc('6',1),bc('3',2),mk('K')],draws:1,correctAction:'fold',reason:`7-6-3 rough draw — fold EP. No rough 7+ draws.`},
+        {cards:[bc('9',0),bc('6',1),bc('5',2),mk('K')],draws:1,correctAction:'fold',reason:`9-6-5 — fold EP. No rough 9+ draws.`},
+        {cards:[bc('A',0),bc('4',1),mk('K'),mk('Q')],draws:2,correctAction:'fold',reason:`A-4 2-card draw — no 2-card draws from EP.`},
+      ],
+      'MP (LJ/HJ)':[
+        {cards:[bc('A',0),bc('4',1),bc('7',2),mk('K')],draws:1,correctAction:'open',reason:`A-4-7 smooth draw — MP adds smooth 7-8 draws.`},
+        {cards:[bc('2',0),bc('3',1),bc('7',2),mk('K')],draws:1,correctAction:'open',reason:`2-3-7 — MP opens this.`},
+        {cards:[bc('3',0),bc('4',1),bc('6',2),mk('K')],draws:1,correctAction:'open',reason:`3-4-6 — MP opens this.`},
+        {cards:[bc('Q',0),bc('2',1),bc('3',2),bc('4',3)],draws:0,correctAction:'open',reason:`Breakable Q-badugi — MP opens breakable Q-badugis.`},
+        {cards:[bc('A',0),bc('2',1),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`A-2 with blockers — MP opens some 2-card draws with A-2.`},
+        {cards:[bc('2',0),bc('3',1),bc('8',2),mk('3','♣')],draws:1,correctAction:'open',reason:`D2-3-8 with extra 3 — fine from HJ.`},
+        {cards:[bc('9',0),bc('6',1),bc('5',2),mk('K')],draws:1,correctAction:'fold',reason:`9-6-5 rough draw — still fold rough 9+ from MP.`},
+      ],
+      'CO':[
+        {cards:[bc('A',0),bc('3',1),bc('8',2),mk('K')],draws:1,correctAction:'open',reason:`A-3-8 1-card draw — CO opens most 1-card draws (all 3-card 8s).`},
+        {cards:[bc('9',0),bc('3',1),bc('2',2),mk('K')],draws:1,correctAction:'open',reason:`9-3-2 smooth 9-draw — marginal open from CO.`},
+        {cards:[bc('8',0),bc('7',1),bc('6',2),mk('K')],draws:1,correctAction:'fold',reason:`8-7-6 rough draw — fold weakest 1-card draws from CO.`},
+      ],
+      'BTN':[
+        {cards:[bc('8',0),bc('7',1),bc('5',2),mk('K')],draws:1,correctAction:'open',reason:`8-7-5 rough draw — BTN opens nearly ALL 1-card draws including rough ones.`},
+        {cards:[bc('9',0),bc('7',1),bc('2',2),mk('K')],draws:1,correctAction:'open',reason:`9-7-2 rough draw — BTN opens vs weak opponents.`},
+        {cards:[bc('2',0),bc('5',1),bc('7',2),mk('2','♣')],draws:1,correctAction:'open',reason:`D2-5-7 with blocker — standard BTN open.`},
+      ],
+      'SB':[
+        {cards:[bc('A',0),bc('4',1),bc('7',2),mk('K')],draws:1,correctAction:'open',reason:`A-4-7 — SB raises all 1-card draws.`},
+        {cards:[bc('A',0),bc('4',1),mk('K'),mk('Q')],draws:2,correctAction:'fold',reason:`Naked A-4 — SB limps 2-card draws (don't raise).`},
+        {cards:[bc('3',0),bc('4',1),bc('8',2),mk('K')],draws:1,correctAction:'open',reason:`3-4-8 — SB raises and draws 1.`},
+        {cards:[bc('A',0),bc('2',1),mk('K'),mk('Q')],draws:2,correctAction:'fold',reason:`A-2-8 — SB limps and draws 2. Don't raise 2-card draws.`},
+      ],
+    };
+    const pool=byPos[pos]||byPos['EP'];
+    return rF(pool);
+  }
+  if(mode==='vsopen'){
     const scenarios=[
-      {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'BB facing EP open',isOpen:true,reason:`AA vs EP — defend.`},
-      {cards:[mkCard('K','♠'),mkCard('K','♥'),mkCard('Q','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'BB facing EP open',isOpen:false,reason:`KK vs EP — fold. EP range is AA+ or two pair+.`},
-      {cards:[mkCard('Q','♠'),mkCard('Q','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'BB facing MP/HJ open',isOpen:false,reason:`QQ vs MP — fold. MP range is too strong.`},
-      {cards:[mkCard('Q','♠'),mkCard('Q','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'BB facing CO open',isOpen:true,reason:`QQ vs CO — defend. Need QQ-KK, all flush draws, four to a wheel.`},
-      {cards:[mkCard('T','♠'),mkCard('T','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'BB facing BTN open',isOpen:true,reason:`TT vs BTN — defend. Need TT+ all flush draws vs BTN (wide opener).`},
-      {cards:[mkCard('9','♠'),mkCard('9','♥'),mkCard('K','♦'),mkCard('8','♣'),mkCard('3','♠')],draws:3,context:'BB facing BTN open',isOpen:false,reason:`99 vs BTN — fold. 99 and below fold even vs wide BTN.`},
+      {cards:[bc('A',0),bc('2',1),bc('3',2),mk('K')],draws:1,context:'EP open — you are MP/CO/BTN',correctAction:'call',reason:`A-2-3 vs EP — CALL (don't raise). Raising caps your calling range vs EP.`},
+      {cards:[bc('A',0),bc('2',1),bc('4',2),mk('K')],draws:1,context:'EP open from BB',correctAction:'call',reason:`A-2-4 vs EP — call for balance. Keep range uncapped.`},
+      {cards:[bc('A',0),bc('3',1),bc('6',2),mk('K')],draws:1,context:'HJ/LJ open — you are CO/BTN',correctAction:'raise',reason:`A-3-6 vs HJ — raise. 3-bet all 1-card draws vs HJ/LJ.`},
+      {cards:[bc('3',0),bc('4',1),bc('6',2),mk('K')],draws:1,context:'BTN open from BB',correctAction:'raise',reason:`3-4-6 vs BTN — raise everything from blinds vs BTN (widest range).`},
+      {cards:[bc('2',0),bc('3',1),bc('7',2),mk('K')],draws:1,context:'BTN open from BB',correctAction:'raise',reason:`2-3-7 vs BTN — raise all 1-card draws from blinds.`},
+      {cards:[bc('3',0),bc('4',1),mk('K'),mk('Q')],draws:2,context:'CO open from BB',correctAction:'call',reason:`3-4 vs CO — call. BB defends 3-4 and A-5 vs CO.`},
+      {cards:[bc('A',0),bc('5',1),mk('K'),mk('Q')],draws:2,context:'CO open from BB',correctAction:'call',reason:`A-5 vs CO — call. BB defends A-5.`},
+      {cards:[bc('3',0),bc('5',1),mk('K'),mk('Q')],draws:2,context:'CO open from BB',correctAction:'fold',reason:`3-5 vs CO — fold. 3-5 and weaker fold vs CO.`},
+      {cards:[bc('K',0),bc('Q',1),bc('2',2),bc('3',3)],draws:0,context:'Tight EP open from BB',correctAction:'fold',reason:`K/Q badugi vs tight EP + good players — fold.`},
+      {cards:[bc('A',0),bc('3',1),bc('8',2),mk('K')],draws:1,context:'CO open from SB',correctAction:'raise',reason:`1-card draw from SB vs CO — raise to knock out BB.`},
+      {cards:[bc('2',0),bc('5',1),mk('K'),mk('Q')],draws:2,context:'BTN open from BB',correctAction:'call',reason:`D2-5 vs BTN — defend wider in cash games.`},
     ];
-    return {...randFrom(scenarios),actions:['call','fold']};
+    return rF(scenarios);
   }
-  return {cards:uniqueCards(5,['A','K','Q','J','T']),draws:3,isOpen:true,reason:'Sample',actions:['open','fold']};
+  if(mode==='bbdefend'){
+    const scenarios=[
+      {cards:[bc('A',0),bc('2',1),bc('4',2),mk('K')],draws:1,context:'EP open',correctAction:'call',reason:`A-2-4 vs EP — call for balance. All 1-card draws call vs EP.`},
+      {cards:[bc('A',0),bc('4',1),mk('K'),mk('Q')],draws:2,context:'EP open',correctAction:'call',reason:`A-4 2-card draw vs EP — defend for 1 bet.`},
+      {cards:[bc('K',0),bc('2',1),bc('3',2),bc('4',3)],draws:0,context:'Tight EP open',correctAction:'fold',reason:`K-badugi vs tight EP + good players — fold.`},
+      {cards:[bc('2',0),bc('5',1),bc('7',2),mk('K')],draws:1,context:'HJ open',correctAction:'call',reason:`D2-5-7 vs HJ — close, but lean call for balance.`},
+      {cards:[bc('2',0),bc('6',1),mk('K'),mk('Q')],draws:2,context:'HJ open',correctAction:'fold',reason:`D2-6 vs HJ — fold. D2-6 is a fold.`},
+      {cards:[bc('3',0),bc('4',1),mk('K'),mk('Q')],draws:2,context:'CO open',correctAction:'call',reason:`3-4 vs CO — defend. 3-bet all 1-card draws vs CO.`},
+      {cards:[bc('3',0),bc('5',1),mk('K'),mk('Q')],draws:2,context:'CO open',correctAction:'fold',reason:`3-5 vs CO — fold. Floor is 3-4 or A-5.`},
+      {cards:[bc('2',0),bc('5',1),mk('K'),mk('Q')],draws:2,context:'BTN open',correctAction:'call',reason:`D2-5 vs BTN — defend wider in cash. All 1-card draws defend vs BTN.`},
+      {cards:[bc('8',0),bc('4',1),mk('K'),mk('Q')],draws:2,context:'BTN open',correctAction:'fold',reason:`8-4 vs BTN — fold. 8-4 and worse fold even vs BTN.`},
+    ];
+    return rF(scenarios);
+  }
 }
 
-// ─ Archie (6-6) ─────────────────────────────────────────────────
-function genArchie(m,p) {
-  const scenarios_open=[
-    {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('9','♦'),mkCard('9','♣'),mkCard('3','♠')],draws:1,isOpen:true,reason:`Two pair JJ-99 (jacks up) — EP minimum two-pair open.`},
-    {cards:[mkCard('8','♠'),mkCard('8','♥'),mkCard('5','♦'),mkCard('5','♣'),mkCard('3','♠')],draws:1,isOpen:false,reason:`Two pair 88-55 (below jacks) — fold EP. Need jacks up or better.`},
-    {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`Pair of aces — EP open in tight games.`},
-    {cards:[mkCard('A','♠'),mkCard('K','♠'),mkCard('Q','♠'),mkCard('J','♠'),mkCard('2','♣')],draws:1,isOpen:true,reason:`Ace-high flush draw — EP open.`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('4','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`Four to a wheel — EP two-way open.`},
-    {cards:[mkCard('2','♥'),mkCard('3','♥'),mkCard('6','♥'),mkCard('7','♥'),mkCard('K','♠')],draws:1,isOpen:true,reason:`Flush draw with four low cards — EP low draw.`},
-    {cards:[mkCard('6','♠'),mkCard('6','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:true,reason:`6-6 — qualifies immediately (the 6-6 qualifier!). Late position open.`},
-    {cards:[mkCard('5','♠'),mkCard('5','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,isOpen:false,reason:`5-5 — below the 6-6 qualifier. Fold from all positions.`},
-    {cards:[mkCard('2','♠'),mkCard('4','♥'),mkCard('6','♦'),mkCard('7','♣'),mkCard('K','♠')],draws:1,isOpen:false,reason:`2-4-6-7: Weak low without ace or straight draw — never open. ~20% equity in 3-way pots.`},
-    {cards:[mkCard('A','♠'),mkCard('Q','♥'),mkCard('J','♦'),mkCard('T','♣'),mkCard('K','♠')],draws:1,isOpen:true,reason:`Four broadway cards A-Q-J-T — CO/BTN open.`},
-  ];
-  const scenarios_defend=[
-    {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('K','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'Facing CO/BTN open from BB',isOpen:true,reason:`AA vs CO/BTN — defend BB (four to a wheel, any flush, aces, QQ+).`},
-    {cards:[mkCard('A','♠'),mkCard('2','♥'),mkCard('3','♦'),mkCard('4','♣'),mkCard('K','♠')],draws:1,context:'Facing EP open from MP/CO',isOpen:true,reason:`Four to a wheel vs EP — call.`},
-    {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('A','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:2,context:'Facing EP open',isOpen:true,reason:`Trips vs EP — always call (3-bet).`},
-    {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('8','♦'),mkCard('3','♣'),mkCard('2','♠')],draws:3,context:'Facing CO open from BB',isOpen:false,reason:`JJ vs CO — fold BB. Need QQ+ or better vs CO.`},
-  ];
-  const scenarios_3bet=[
-    {cards:[mkCard('A','♠'),mkCard('A','♥'),mkCard('A','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:2,context:'Facing CO/BTN open',isOpen:true,reason:`Trips vs CO/BTN — always 3-bet.`},
-    {cards:[mkCard('J','♠'),mkCard('J','♥'),mkCard('9','♦'),mkCard('9','♣'),mkCard('3','♠')],draws:1,context:'Facing CO open',isOpen:true,reason:`Two pair+ vs CO/BTN — 3-bet.`},
-    {cards:[mkCard('A','♠'),mkCard('K','♠'),mkCard('Q','♠'),mkCard('J','♠'),mkCard('2','♣')],draws:1,context:'Facing CO/BTN open',isOpen:true,reason:`Ace-high flush draw vs CO/BTN — 3-bet as semi-bluff. Mix with flush draws for balance.`},
-    {cards:[mkCard('A','♠'),mkCard('3','♥'),mkCard('4','♥'),mkCard('5','♥'),mkCard('K','♠')],draws:1,context:'Facing EP open — 3-bet premium two-way?',isOpen:true,reason:`Premium two-way draw A-3-4-5 (suited) vs EP — 3-bet.`},
-    {cards:[mkCard('K','♠'),mkCard('K','♥'),mkCard('Q','♦'),mkCard('7','♣'),mkCard('2','♠')],draws:3,context:'Facing EP open — 3-bet KK?',isOpen:false,reason:`KK vs EP — just call. EP range is very strong; 3-bet only dominant hands.`},
-  ];
-  if(m==='open') return {...randFrom(scenarios_open),actions:['open','fold']};
-  if(m==='defend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  if(m==='threebet') return {...randFrom(scenarios_3bet),actions:['threebet','fold']};
-  if(m==='bbdefend') return {...randFrom(scenarios_defend),actions:['call','fold']};
-  return {cards:uniqueCards(5,['A','2','3','4','5','6']),draws:2,isOpen:true,reason:'Sample',actions:['open','fold']};
+// ── Badeucy ──────────────────────────────────────────────────────
+function hBadeucy(mode,pos){
+  if(mode==='open'){
+    const byPos={
+      'EP':[
+        {cards:[mk('2','♠'),mk('3','♥'),mk('4','♦'),mk('7','♣'),mk('J')],draws:1,correctAction:'open',reason:`2-3-4-7 rainbow — EP premium 7 draw. Always open.`},
+        {cards:[mk('2','♠'),mk('3','♥'),mk('4','♦'),mk('5','♣'),mk('K')],draws:1,correctAction:'open',reason:`2-3-4-5 rainbow — straight wheel draw with deuce. EP open.`},
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('6','♣'),mk('K')],draws:1,correctAction:'open',reason:`3-4-5-6 rainbow — EP opens this.`},
+        {cards:[mk('2','♠'),mk('3','♥'),mk('8','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-3-8 rainbow — 2-card draw with two low cards. EP open.`},
+        {cards:[mk('4','♠'),mk('5','♥'),mk('6','♦'),mk('7','♣'),mk('K')],draws:1,correctAction:'fold',reason:`4-5-6-7 rainbow — not EP range. No deuce.`},
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`3-4-5 (Two suits) — CO+ only when rainbow. Fold EP.`},
+      ],
+      'HJ':[
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('6','♣'),mk('K')],draws:1,correctAction:'open',reason:`Any Three to Six rainbow — HJ adds this.`},
+        {cards:[mk('2','♠'),mk('6','♥'),mk('8','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-6-8 rainbow — HJ range.`},
+      ],
+      'CO':[
+        {cards:[mk('A','♠'),mk('2','♥'),mk('7','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`A-2-7 rainbow — CO adds A27–A57 range.`},
+        {cards:[mk('3','♠'),mk('4','♥'),mk('7','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`3-4-7 rainbow — CO opens 347, 357, 457.`},
+        {cards:[mk('2','♠'),mk('3','♥'),mk('7','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`2-3-7 rainbow — CO opens 237–257.`},
+      ],
+      'BTN':[
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`3-4-5 (Two suits) — BTN opens Four to Six two suits.`},
+        {cards:[mk('A','♠'),mk('2','♥'),mk('3','♦'),mk('4'),mk('Q')],draws:1,correctAction:'open',reason:`A-2-3-4 rainbow — BTN range.`},
+        {cards:[mk('2','♠'),mk('3','♥'),mk('J'),mk('Q'),mk('K')],draws:2,correctAction:'open',reason:`2-3 rainbow — BTN opens A2-34 range.`},
+      ],
+    };
+    return rF(byPos[pos]||byPos['EP']);
+  }
+  if(mode==='vsopen'){
+    const scenarios=[
+      {cards:[mk('4'),mk('5'),mk('7'),mk('J'),mk('Q')],draws:2,context:'BB facing CO/BTN open',correctAction:'call',reason:`4-5-7 vs CO/BTN — defend even against 3-bet. Key BB defend hand.`},
+      {cards:[mk('3'),mk('4'),mk('7'),mk('J'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'raise',reason:`3-4-7 — BTN raises all 2-card draws vs CO. 3-4-7 always.`},
+      {cards:[mk('4'),mk('5'),mk('7'),mk('2'),mk('Q')],draws:2,context:'BTN facing CO open',correctAction:'raise',reason:`4-5-7 WITH low blocker (2) — raise vs CO.`},
+      {cards:[mk('2'),mk('3'),mk('4'),mk('J'),mk('Q')],draws:2,context:'Can raise for value?',correctAction:'raise',reason:`2-3-4 with blockers — raise for value. OOP call also reasonable.`},
+      {cards:[mk('2'),mk('3'),mk('7'),mk('J'),mk('Q')],draws:2,context:'Can raise for value?',correctAction:'raise',reason:`2-3-7 with blockers — raise for value.`},
+      {cards:[mk('5'),mk('9'),mk('J'),mk('Q'),mk('K')],draws:3,context:'BB facing open',correctAction:'fold',reason:`5-9 type hand — always fold. Too weak.`},
+      {cards:[mk('4'),mk('7'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing open — 4-7 multi-way?',correctAction:'fold',reason:`4-7 multi-way without blocker — fold. Close but incorrect.`},
+      {cards:[mk('5'),mk('8'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing BTN open — defend?',correctAction:'call',reason:`5-8 — the defending threshold. Can defend heads-up.`},
+      {cards:[mk('2'),mk('3'),mk('8'),mk('J'),mk('Q')],draws:2,context:'BB facing BTN open',correctAction:'raise',reason:`2-3-8 with 2 blockers — raise if BTN is loose.`},
+    ];
+    return rF(scenarios);
+  }
+  if(mode==='bbdefend'){
+    const scenarios=[
+      {cards:[mk('4'),mk('5'),mk('7'),mk('J'),mk('Q')],draws:2,context:'CO open',correctAction:'call',reason:`4-5-7 vs CO — defend even against 3-bet.`},
+      {cards:[mk('5'),mk('9'),mk('J'),mk('Q'),mk('K')],draws:3,context:'Any open',correctAction:'fold',reason:`5-9 — always fold. Mistake even heads-up.`},
+      {cards:[mk('5'),mk('8'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BTN open',correctAction:'call',reason:`5-8 vs BTN — threshold hand, defend heads-up.`},
+      {cards:[mk('5'),mk('9'),mk('2'),mk('Q'),mk('K')],draws:2,context:'SB open',correctAction:'fold',reason:`5-9 — fold vs SB. Mistake even heads-up.`},
+      {cards:[mk('2'),mk('3'),mk('6'),mk('J'),mk('Q')],draws:2,context:'SB open',correctAction:'call',reason:`2-3-6 type vs SB — can defend.`},
+    ];
+    return rF(scenarios);
+  }
 }
 
-// ── UI ───────────────────────────────────────────────────────────
-
-function buildGameNav() {
-  const el = document.getElementById('gameNav');
-  el.innerHTML = Object.entries(GAMES).map(([k,g])=>
-    `<button class="game-tab${game===k?' active':''}" onclick="setGame('${k}')">${g.label}</button>`
-  ).join('');
+// ── Badacey ──────────────────────────────────────────────────────
+function hBadacey(mode,pos){
+  if(mode==='open'){
+    const byPos={
+      'EP':[
+        {cards:[mk('2','♠'),mk('3','♥'),mk('4','♦'),mk('5','♣'),mk('K')],draws:1,correctAction:'open',reason:`2-3-4-5 rainbow (Four Wheel Cards) — EP open.`},
+        {cards:[mk('A','♠'),mk('2','♥'),mk('5','♦'),mk('6','♣'),mk('K')],draws:1,correctAction:'open',reason:`A-2-5-6 rainbow (Four to a Six with ace) — EP open.`},
+        {cards:[mk('A','♠'),mk('2','♥'),mk('3','♦'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`A-2-3 rainbow (Three Wheel) — EP open.`},
+        {cards:[mk('A','♠'),mk('2','♥'),mk('6','♦'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`A-2-6 rainbow — EP opens A26, A46, 236, 246, 346.`},
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`3-4-5 two suits — needs rainbow or CO+ to open. Fold EP.`},
+        {cards:[mk('4','♠'),mk('6','♥'),mk('8','♦'),mk('J'),mk('Q')],draws:2,correctAction:'fold',reason:`4-6-8 — not in range. No anchor low.`},
+      ],
+      'HJ':[
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('6','♣'),mk('K')],draws:1,correctAction:'open',reason:`Any Three to Six rainbow — HJ adds this.`},
+        {cards:[mk('A','♠'),mk('2','♥'),mk('3','♦'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`A-2-3 — HJ opens EP hands + Three to Six rainbow.`},
+      ],
+      'CO':[
+        {cards:[mk('A','♠'),mk('2','♥'),mk('7','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`A-2-7 rainbow — CO adds A27–A57 range.`},
+        {cards:[mk('3','♠'),mk('4','♥'),mk('7','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`3-4-7 rainbow — CO opens 347, 357, 457.`},
+      ],
+      'BTN':[
+        {cards:[mk('3','♠'),mk('4','♥'),mk('5','♦'),mk('J'),mk('Q')],draws:2,correctAction:'open',reason:`3-4-5 two suits — BTN opens Four to Six two suits.`},
+        {cards:[mk('A','♠'),mk('2','♥'),mk('3','♦'),mk('4'),mk('Q')],draws:1,correctAction:'open',reason:`A-2-3-4 rainbow — BTN range.`},
+      ],
+    };
+    return rF(byPos[pos]||byPos['EP']);
+  }
+  if(mode==='vsopen'){
+    const scenarios=[
+      {cards:[mk('2','♠'),mk('3','♥'),mk('5','♦'),mk('J'),mk('Q')],draws:2,context:'Strong 2-card hand — raise or flat?',correctAction:'raise',reason:`2-3-5 strong 2-card hand — raise rather than flat. Flatting reveals hand type.`},
+      {cards:[mk('2','♠'),mk('3','♥'),mk('4','♦'),mk('J'),mk('Q')],draws:2,context:'SB facing HJ open',correctAction:'raise',reason:`2-3-4 from SB vs HJ — raise to over-represent. Especially when BTN just calls.`},
+      {cards:[mk('4'),mk('5'),mk('6'),mk('9'),mk('Q')],draws:2,context:'Facing wide opener',correctAction:'raise',reason:`4-5-6-9 with blockers vs wide opener — raise despite bad Badugi draw.`},
+      {cards:[mk('A'),mk('5'),mk('7'),mk('J'),mk('Q')],draws:2,context:'Facing 3-bet with A-5-7',correctAction:'call',reason:`A-5-7 vs 3-bet — call. Treat as 2-card draw to A-2-7; don't keep suited 5 over Badugi potential.`},
+      {cards:[mk('3'),mk('5'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing CO open',correctAction:'fold',reason:`3-5 vs CO — fold. 3-5 and 3-6 are folds vs CO.`},
+      {cards:[mk('3'),mk('4'),mk('J'),mk('Q'),mk('K')],draws:2,context:'BB facing CO open',correctAction:'call',reason:`3-4 vs CO — call. BB defends 3-4 and A-5 vs CO.`},
+      {cards:[mk('2'),mk('3'),mk('5'),mk('J'),mk('Q')],draws:2,context:'BB facing BTN open',correctAction:'call',reason:`2-3-5 vs BTN — defend wider vs BTN.`},
+    ];
+    return rF(scenarios);
+  }
+  if(mode==='bbdefend'){
+    const scenarios=[
+      {cards:[mk('3'),mk('4'),mk('J'),mk('Q'),mk('K')],draws:2,context:'CO open',correctAction:'call',reason:`3-4 vs CO — BB defends 3-4 and A-5. Raise all 1-card draws.`},
+      {cards:[mk('3'),mk('5'),mk('J'),mk('Q'),mk('K')],draws:2,context:'CO open',correctAction:'fold',reason:`3-5 vs CO — fold. 3-5 and 3-6 are folds vs CO.`},
+      {cards:[mk('3'),mk('5'),mk('J'),mk('Q'),mk('K')],draws:2,context:'HJ open',correctAction:'call',reason:`Defend 3-5 vs HJ. (Partially covered — HJ is slightly wider than CO.)`},
+      {cards:[mk('2'),mk('3'),mk('5'),mk('J'),mk('Q')],draws:2,context:'BTN open',correctAction:'call',reason:`2-3-5 vs BTN — defend wider vs BTN.`},
+    ];
+    return rF(scenarios);
+  }
 }
 
-function buildModeNav() {
-  const el = document.getElementById('modeNav');
-  const g = GAMES[game];
-  el.innerHTML = g.modes.map(m=>
-    `<button class="mode-btn${mode===m?' active':''}" onclick="setMode('${m}')">${MODE_LABELS[m]}</button>`
-  ).join('');
+// ── A-5 Triple Draw ──────────────────────────────────────────────
+function hA5TD(mode,pos){
+  if(mode==='open'){
+    const byPos={
+      'EP/HJ (~27%)':[
+        {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,correctAction:'open',reason:`A-2-3-4: Four wheel cards — always open EP+.`},
+        {cards:[mk('A'),mk('2'),mk('5'),mk('6'),mk('K')],draws:1,correctAction:'open',reason:`A-2-5-6: Four to a six — EP open.`},
+        {cards:[mk('A'),mk('2'),mk('3'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`A-2-3: Three wheel cards — EP open.`},
+        {cards:[mk('2'),mk('4'),mk('6'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`2-4-6: EP opens A26, A46, 236, 246, 346.`},
+        {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('5')],draws:0,correctAction:'open',reason:`A-2-3-4-5: Made wheel — always open from any position!`},
+        {cards:[mk('A'),mk('3'),mk('4'),mk('5'),mk('6')],draws:0,correctAction:'open',reason:`A-3-4-5-6: Pat 6-low — EP opens pat 8s or better.`},
+        {cards:[mk('3'),mk('5'),mk('6'),mk('K'),mk('Q')],draws:2,correctAction:'fold',reason:`3-5-6: Building toward 65-low — excluded from EP (reverse implied odds).`},
+        {cards:[mk('4'),mk('5'),mk('6'),mk('K'),mk('Q')],draws:2,correctAction:'fold',reason:`4-5-6: 65-low build excluded from EP.`},
+      ],
+      'CO (~32%)':[
+        {cards:[mk('3'),mk('5'),mk('6'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`Three to a six — CO adds this to EP range.`},
+        {cards:[mk('2'),mk('3'),mk('4'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`2-3-4: CO opens EP hands + Three to Six.`},
+        {cards:[mk('A'),mk('5'),mk('6'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`A-5-6: CO adds Three to Six including this.`},
+      ],
+      'BTN (~43%)':[
+        {cards:[mk('A'),mk('2'),mk('K'),mk('Q'),mk('J')],draws:3,correctAction:'open',reason:`A-2 naked: BTN opens A2 through 34.`},
+        {cards:[mk('3'),mk('4'),mk('K'),mk('Q'),mk('J')],draws:3,correctAction:'open',reason:`3-4: BTN opens cutoff hands + A2 through 34.`},
+        {cards:[mk('5'),mk('6'),mk('K'),mk('Q'),mk('J')],draws:3,correctAction:'fold',reason:`5-6 naked: Not in BTN range. Avoid over-opening.`},
+      ],
+    };
+    return rF(byPos[pos]||byPos['EP/HJ (~27%)']);
+  }
+  if(mode==='vsopen'){
+    const scenarios=[
+      {cards:[mk('A'),mk('2'),mk('3'),mk('J'),mk('Q')],draws:2,context:'Facing EP open (MP/CO/BTN)',correctAction:'raise',reason:`A-2-3 premium 2-card draw vs EP — raise. A23 is ~55% favorite.`},
+      {cards:[mk('A'),mk('2'),mk('4'),mk('J'),mk('Q')],draws:2,context:'Facing EP open who opens A-2',correctAction:'raise',reason:`A-2-4 vs opener who opens A-2 — raise premium 2-card draws.`},
+      {cards:[mk('A'),mk('3'),mk('4'),mk('J'),mk('Q')],draws:2,context:'Facing EP open',correctAction:'raise',reason:`A-3-4 premium 2-card draw vs EP — raise.`},
+      {cards:[mk('A'),mk('3'),mk('6'),mk('J'),mk('Q')],draws:2,context:'Facing EP open — cold-call or raise?',correctAction:'call',reason:`A-3-6 weaker 2-card draw vs EP — cold-call to allow weak player in blinds.`},
+      {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,context:'Facing any open',correctAction:'raise',reason:`A-2-3-4: Any 1-card draw — always raise any opener.`},
+      {cards:[mk('3'),mk('4'),mk('5'),mk('6'),mk('K')],draws:1,context:'Facing any open',correctAction:'raise',reason:`3-4-5-6: Even weak 1-card draw — raise. 3456 vs A23 has ~58% equity.`},
+      {cards:[mk('A'),mk('2'),mk('K'),mk('Q'),mk('J')],draws:3,context:'SB facing tight EP open',correctAction:'fold',reason:`A-2 from SB vs tight EP — fold. Raise or fold, no calling range.`},
+      {cards:[mk('A'),mk('5'),mk('K'),mk('Q'),mk('J')],draws:3,context:'BB facing late position open',correctAction:'raise',reason:`A-5 vs late position SB raise — add to range, re-raise.`},
+    ];
+    return rF(scenarios);
+  }
+  if(mode==='bbdefend'){
+    const scenarios=[
+      {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,context:'Late position open',correctAction:'raise',reason:`A-2-3-4 1-card draw vs late — raise. Defend with at least BTN opening range.`},
+      {cards:[mk('A'),mk('5'),mk('K'),mk('Q'),mk('J')],draws:3,context:'SB raise',correctAction:'raise',reason:`A-5 vs SB raise — add A5, 25, 35, 45 to range; re-raise any 2-card draw.`},
+      {cards:[mk('2'),mk('5'),mk('K'),mk('Q'),mk('J')],draws:3,context:'SB raise',correctAction:'raise',reason:`2-5 vs SB raise — part of the added range vs SB.`},
+      {cards:[mk('5'),mk('6'),mk('K'),mk('Q'),mk('J')],draws:3,context:'Late position open',correctAction:'fold',reason:`5-6 naked vs late — not in BTN opening range. Fold.`},
+    ];
+    return rF(scenarios);
+  }
 }
 
-function buildPosNav() {
-  const el = document.getElementById('posNav');
-  const positions = GAMES[game].positions[mode] || [];
-  el.innerHTML = positions.map(p=>
-    `<button class="pos-btn${pos===p?' active':''}" onclick="setPos('${p}')">${p}</button>`
-  ).join('');
+// ── 5-Card Draw ──────────────────────────────────────────────────
+function h5CD(mode,pos){
+  if(mode==='open'){
+    const byPos={
+      'UTG':[
+        {cards:[mk('K','♠'),mk('K','♥'),mk('A'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`KK with ace blocker — UTG minimum open (~56% best hand).`},
+        {cards:[mk('A','♠'),mk('A','♥'),mk('K'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`AA — always open any position (~67% best hand UTG).`},
+        {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('7'),mk('2')],draws:3,correctAction:'fold',reason:`QQ — fold UTG. Need KK (with ace) or AA from UTG.`},
+        {cards:[mk('A','♠'),mk('Q','♠'),mk('J','♠'),mk('T','♠'),mk('2')],draws:1,correctAction:'open',reason:`Ace-high flush draw — UTG open (table-dependent).`},
+        {cards:[mk('J','♠'),mk('J','♥'),mk('9'),mk('9','♥'),mk('3')],draws:1,correctAction:'open',reason:`Two pair JJ99 — always open regardless of position.`},
+      ],
+      'HJ':[
+        {cards:[mk('K','♠'),mk('K','♥'),mk('J'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`KK — HJ minimum pair (~63% best hand).`},
+        {cards:[mk('Q','♠'),mk('Q','♥'),mk('J'),mk('7'),mk('2')],draws:3,correctAction:'fold',reason:`QQ — fold HJ. Need KK+ from HJ.`},
+        {cards:[mk('A','♠'),mk('K','♠'),mk('J','♠'),mk('T','♠'),mk('2')],draws:1,correctAction:'open',reason:`A/K-high flush draw — HJ opens these.`},
+        {cards:[mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('T','♠'),mk('2')],draws:1,correctAction:'fold',reason:`Q-high flush draw — fold HJ. Need A/K-high flush draws.`},
+      ],
+      'CO':[
+        {cards:[mk('Q','♠'),mk('Q','♥'),mk('J'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`QQ — CO minimum pair (~63% best hand).`},
+        {cards:[mk('J','♠'),mk('J','♥'),mk('9'),mk('7'),mk('2')],draws:3,correctAction:'fold',reason:`JJ — fold CO. QQ+ minimum for CO.`},
+        {cards:[mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('T','♠'),mk('2')],draws:1,correctAction:'open',reason:`Q-high flush draw — CO opens all flush draws.`},
+        {cards:[mk('K','♠'),mk('Q','♥'),mk('J','♦'),mk('T','♣'),mk('2')],draws:1,correctAction:'open',reason:`K-Q-J-T OESD — CO opens high OESD.`},
+      ],
+      'BTN':[
+        {cards:[mk('9','♠'),mk('9','♥'),mk('J'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`99 — BTN minimum pair (99+, ~58% best hand).`},
+        {cards:[mk('8','♠'),mk('8','♥'),mk('J'),mk('7'),mk('2')],draws:3,correctAction:'fold',reason:`88 — fold BTN. 99+ minimum pairs from BTN.`},
+        {cards:[mk('7','♠'),mk('6','♠'),mk('5','♠'),mk('4','♠'),mk('2')],draws:1,correctAction:'open',reason:`Flush draw — BTN opens all flush draws.`},
+        {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,correctAction:'open',reason:`Four to a wheel — BTN opens low draws.`},
+        {cards:[mk('2','♥'),mk('3','♥'),mk('5','♠'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`Three to a wheel (2-3-5) — BTN opens this.`},
+      ],
+      'SB':[
+        {cards:[mk('9','♠'),mk('9','♥'),mk('J'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`99 — SB opens 99+ OOP.`},
+        {cards:[mk('A','♠'),mk('K','♠'),mk('J','♠'),mk('T','♠'),mk('2')],draws:1,correctAction:'open',reason:`A/K-high flush draw — SB opens A/K-high flush only (OOP).`},
+        {cards:[mk('7','♠'),mk('6','♠'),mk('5','♠'),mk('4','♠'),mk('2')],draws:1,correctAction:'fold',reason:`Lower flush draw OOP — SB folds lower flush draws.`},
+      ],
+    };
+    return rF(byPos[pos]||byPos['BTN']);
+  }
+  if(mode==='vsopen'){
+    const scenarios=[
+      {cards:[mk('A','♠'),mk('A','♥'),mk('K'),mk('7'),mk('2')],draws:3,context:'EP open (you are BTN)',correctAction:'call',reason:`AA vs EP — call.`},
+      {cards:[mk('K','♠'),mk('K','♥'),mk('Q'),mk('7'),mk('2')],draws:3,context:'Tight EP open',correctAction:'fold',reason:`KK vs tight EP — fold. EP range is AA or two pair+.`},
+      {cards:[mk('A','♠'),mk('A','♥'),mk('A','♦'),mk('7'),mk('2')],draws:2,context:'Facing any open',correctAction:'raise',reason:`Trips vs any opener — always raise.`},
+      {cards:[mk('J','♠'),mk('J','♥'),mk('9','♦'),mk('9','♣'),mk('3')],draws:1,context:'Facing CO/BTN open',correctAction:'raise',reason:`Two pair+ vs CO/BTN — raise.`},
+      {cards:[mk('A','♠'),mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('2')],draws:1,context:'Facing CO/BTN open',correctAction:'raise',reason:`Ace-high flush draw vs CO/BTN — raise as semi-bluff.`},
+      {cards:[mk('K','♠'),mk('K','♥'),mk('Q'),mk('7'),mk('2')],draws:3,context:'Facing CO/BTN open',correctAction:'call',reason:`KK vs CO/BTN (late) — call.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('J'),mk('7'),mk('2')],draws:3,context:'Facing EP open from BB',correctAction:'fold',reason:`QQ vs EP from BB — fold. EP is AA or two pair+.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('J'),mk('7'),mk('2')],draws:3,context:'Facing CO open from BB',correctAction:'call',reason:`QQ vs CO from BB — call. Need QQ-KK, flush draws, four to wheel vs CO.`},
+      {cards:[mk('T','♠'),mk('T','♥'),mk('J'),mk('7'),mk('2')],draws:3,context:'Facing BTN open from BB',correctAction:'call',reason:`TT+ vs BTN from BB — defend. BTN opens wide (~51%).`},
+      {cards:[mk('9','♠'),mk('9','♥'),mk('J'),mk('7'),mk('2')],draws:3,context:'Facing BTN open from BB',correctAction:'fold',reason:`99 vs BTN from BB — fold. TT+ minimum vs BTN.`},
+    ];
+    return rF(scenarios);
+  }
+  if(mode==='bbdefend'){
+    const scenarios=[
+      {cards:[mk('A','♠'),mk('A','♥'),mk('K'),mk('7'),mk('2')],draws:3,context:'EP open',correctAction:'call',reason:`AA vs EP — defend.`},
+      {cards:[mk('K','♠'),mk('K','♥'),mk('Q'),mk('7'),mk('2')],draws:3,context:'EP open',correctAction:'fold',reason:`KK vs EP — fold. EP range is AA+ or two pair+.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'MP/HJ open',correctAction:'fold',reason:`QQ vs MP — fold. MP range is too strong.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'CO open',correctAction:'call',reason:`QQ vs CO — defend. Need QQ-KK, flush draws, four to wheel vs CO.`},
+      {cards:[mk('T','♠'),mk('T','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'BTN open',correctAction:'call',reason:`TT+ vs BTN — defend. Wide BTN range justifies this.`},
+      {cards:[mk('9','♠'),mk('9','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'BTN open',correctAction:'fold',reason:`99 vs BTN — fold. 99 and below fold even vs wide BTN.`},
+      {cards:[mk('A','♠'),mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('2')],draws:1,context:'CO open',correctAction:'call',reason:`Ace-high flush draw vs CO — defend. All flush draws vs CO.`},
+      {cards:[mk('7','♠'),mk('6','♠'),mk('5','♠'),mk('4','♠'),mk('2')],draws:1,context:'MP open',correctAction:'fold',reason:`Lower flush draw vs MP — fold. Need king-high+ flush draw vs MP.`},
+    ];
+    return rF(scenarios);
+  }
 }
 
-function buildRef() {
-  const ref = GAMES[game].ref[mode] || [];
-  const panel = document.getElementById('refPanel');
-  panel.innerHTML = `<h4>${GAMES[game].label} — ${MODE_LABELS[mode]}</h4>` +
-    ref.map(r=>`<div class="ref-row"><span class="ref-pos">${r.pos}:</span> ${r.text}</div>`).join('') +
-    (mode==='open'?`<div class="ref-note">Open means RFI (raise as first voluntary action) — raise only, no limp.</div>`:'');
+// ── Archie (6-6) ─────────────────────────────────────────────────
+function hArchie(mode,pos){
+  if(mode==='open'){
+    const byPos={
+      'EP (UTG)':[
+        {cards:[mk('J','♠'),mk('J','♥'),mk('9'),mk('9','♥'),mk('3')],draws:1,correctAction:'open',reason:`Two pair jacks up — EP minimum two-pair open.`},
+        {cards:[mk('8','♠'),mk('8','♥'),mk('5'),mk('5','♣'),mk('3')],draws:1,correctAction:'fold',reason:`Two pair 88-55 — fold EP. Need jacks up or better.`},
+        {cards:[mk('A','♠'),mk('A','♥'),mk('K'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`Pair of aces — EP open in tight games.`},
+        {cards:[mk('A','♠'),mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('2')],draws:1,correctAction:'open',reason:`Ace-high flush draw — EP high hand open.`},
+        {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,correctAction:'open',reason:`Four to a wheel — EP two-way open.`},
+        {cards:[mk('2','♥'),mk('3','♥'),mk('6','♥'),mk('7','♥'),mk('K')],draws:1,correctAction:'open',reason:`Flush draw with four low cards — EP low draw.`},
+        {cards:[mk('2'),mk('4'),mk('6'),mk('7'),mk('K')],draws:1,correctAction:'fold',reason:`2-4-6-7: Weak low without ace or straight draw — NEVER open. ~20% equity 3-way.`},
+      ],
+      'Middle Position':[
+        {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`All two pair or better, plus QQ (tight games) — MP opens QQ.`},
+        {cards:[mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('T','♠'),mk('2')],draws:1,correctAction:'open',reason:`Queen-high flush draw — MP opens Q-high or better flush draws.`},
+        {cards:[mk('2','♥'),mk('3','♥'),mk('5','♥'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`Flush draw with three low cards — MP low draw.`},
+        {cards:[mk('7','♠'),mk('6','♠'),mk('5','♠'),mk('4','♠'),mk('2')],draws:1,correctAction:'fold',reason:`Lower flush draw — fold MP. Need Q-high or better flush draws.`},
+      ],
+      'Late (CO/BTN)':[
+        {cards:[mk('6','♠'),mk('6','♥'),mk('K'),mk('7'),mk('2')],draws:3,correctAction:'open',reason:`6-6 — qualifies immediately! The signature 6-6 qualifier in Archie.`},
+        {cards:[mk('5','♠'),mk('5','♥'),mk('K'),mk('7'),mk('2')],draws:3,correctAction:'fold',reason:`5-5 — below the 6-6 qualifier. Fold all positions.`},
+        {cards:[mk('A'),mk('Q','♥'),mk('J','♥'),mk('T','♠'),mk('K')],draws:1,correctAction:'open',reason:`Four broadway cards A-Q-J-T — CO/BTN open.`},
+        {cards:[mk('2','♥'),mk('3','♥'),mk('5','♠'),mk('K'),mk('Q')],draws:2,correctAction:'open',reason:`Three to a wheel (2-3-5) — late position low draw.`},
+        {cards:[mk('A'),mk('3','♦'),mk('6','♥'),mk('7'),mk('K')],draws:2,correctAction:'open',reason:`Three to a six with ace — CO/BTN two-way open.`},
+        {cards:[mk('2'),mk('4'),mk('6'),mk('7'),mk('K')],draws:1,correctAction:'fold',reason:`Weak low without ace/straight draw — never open any position.`},
+      ],
+    };
+    return rF(byPos[pos]||byPos['Late (CO/BTN)']);
+  }
+  if(mode==='vsopen'){
+    const scenarios=[
+      {cards:[mk('A','♠'),mk('A','♥'),mk('A','♦'),mk('7'),mk('2')],draws:2,context:'Facing CO/BTN open',correctAction:'raise',reason:`Trips vs CO/BTN — always raise.`},
+      {cards:[mk('J','♠'),mk('J','♥'),mk('9','♦'),mk('9','♣'),mk('3')],draws:1,context:'Facing CO open',correctAction:'raise',reason:`Two pair+ vs CO/BTN — raise.`},
+      {cards:[mk('A','♠'),mk('K','♠'),mk('Q','♠'),mk('J','♠'),mk('2')],draws:1,context:'Facing CO/BTN open',correctAction:'raise',reason:`Ace-high flush draw vs CO/BTN — raise as semi-bluff. Balance with flush draws.`},
+      {cards:[mk('A'),mk('3','♥'),mk('4','♥'),mk('5','♥'),mk('K')],draws:1,context:'Facing EP open — premium two-way?',correctAction:'raise',reason:`Premium two-way A-3-4-5 suited vs EP — raise.`},
+      {cards:[mk('K','♠'),mk('K','♥'),mk('Q'),mk('7'),mk('2')],draws:3,context:'Facing EP open — raise KK?',correctAction:'call',reason:`KK vs EP — call. EP range is very strong; raise only dominant hands.`},
+      {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,context:'Facing EP open (MP/CO)',correctAction:'call',reason:`Four to a wheel vs EP — call.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'Facing CO open from BB/SB',correctAction:'call',reason:`QQ+ vs CO/BTN from BB — defend.`},
+      {cards:[mk('J','♠'),mk('J','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'Facing CO open from BB',correctAction:'fold',reason:`JJ vs CO from BB — fold. Need QQ+ vs CO.`},
+    ];
+    return rF(scenarios);
+  }
+  if(mode==='bbdefend'){
+    const scenarios=[
+      {cards:[mk('A','♠'),mk('A','♥'),mk('K'),mk('7'),mk('2')],draws:3,context:'EP open',correctAction:'call',reason:`AA vs EP — defend.`},
+      {cards:[mk('K','♠'),mk('K','♥'),mk('Q'),mk('7'),mk('2')],draws:3,context:'EP open',correctAction:'fold',reason:`KK vs EP — fold. EP range is too strong.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'MP open',correctAction:'fold',reason:`QQ vs MP — fold. MP range is strong.`},
+      {cards:[mk('Q','♠'),mk('Q','♥'),mk('K'),mk('8'),mk('3')],draws:3,context:'CO open',correctAction:'call',reason:`QQ+ vs CO — defend. Need QQ+, flush draws, four to wheel.`},
+      {cards:[mk('6','♠'),mk('6','♥'),mk('K'),mk('7'),mk('2')],draws:3,context:'BTN open',correctAction:'call',reason:`66+ vs BTN — defend. Wide BTN range (qualifying pairs 66+).`},
+      {cards:[mk('5','♠'),mk('5','♥'),mk('K'),mk('7'),mk('2')],draws:3,context:'BTN open',correctAction:'fold',reason:`55 vs BTN — fold. 66 is the qualifier — 55 doesn't qualify.`},
+      {cards:[mk('A'),mk('2'),mk('3'),mk('4'),mk('K')],draws:1,context:'BTN open',correctAction:'call',reason:`Four to a wheel vs BTN — defend.`},
+      {cards:[mk('2'),mk('4'),mk('6'),mk('7'),mk('K')],draws:1,context:'BTN open',correctAction:'fold',reason:`Weak low without ace/straight draw — never defend.`},
+    ];
+    return rF(scenarios);
+  }
 }
 
-function toggleRef() {
-  const p = document.getElementById('refPanel');
-  const t = document.getElementById('refToggleText');
-  if(p.style.display==='block') { p.style.display='none'; t.textContent='Show reference'; }
-  else { buildRef(); p.style.display='block'; t.textContent='Hide reference'; }
-}
+// ── Game definitions ─────────────────────────────────────────────
+const GAMES = {
+  '27SD':  { label:'2-7 Single Draw', fn:h27SD,   modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP','HJ','CO','BTN','SB'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP', text:'Pat 10 or better. 1-card draw to 9 or better. 2-card draw to 8 with 2 low blockers. NOTE: 2-3-4-5 type hands fold in single draw.'},
+      {pos:'HJ', text:'Pat 10s. 1-card draw to 10-8. 10-9 only with pair blocker. 10-9 without blocker: fold.'},
+      {pos:'CO', text:'Pat 10s incl. 10-9. 1-card draws to 10. Some 2-card draws with stack pressure. 3-4-6-J-J: too light.'},
+      {pos:'BTN', text:'Pat 10s, pat Js. 1-card draws to 10-8. Draw 2 to 7 (3-6-7), draw 2 to 8 (3-6-8). 4-7. 2-3-9: too loose. 8-6-3 without extra low: fold.'},
+      {pos:'SB', text:'2-3-4-6-K: open 2.5–3.2x (too strong to shove). OOP sizing: 3x–3.5x. Vs ~10bb: shove only.'},
+    ], vsopen:[
+      {pos:'vs EP (call)', text:'Call 1-card draws. Call 2-3-4-7, 2-3-4-8. Do NOT raise 1-card draws vs EP. J-9-7 vs 3-bet: call, take 1.'},
+      {pos:'vs CO/BTN (raise)', text:'Raise with 1-card draws from blinds. Snow hands (trips, two-pair with low blockers): raise 3.5–4.5x. Snow candidates: 3-3-3-7-7, 4-5-6-6-Q.'},
+      {pos:'fold', text:'2-2-5-7-7 over-snow. 7-6-2 with 1 blocker: over-snow. Rough 2-card draws vs EP: fold.'},
+    ], bbdefend:[
+      {pos:'vs min-raise', text:'3-5-6 take 2 (mandatory). 2-3-7 with extra deuce: defend.'},
+      {pos:'vs 2.5-3x', text:'1-card draws. 2-card draws with blockers.'},
+      {pos:'vs 4x+', text:'Fold 2-card draws. 1-card draws: call or 4-bet. No calling range taking 2 vs 4.5x.'},
+    ]}
+  },
+  '27TD':  { label:'2-7 Triple Draw', fn:h27TD,   modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP','HJ','CO','BTN'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP (19.8%)', text:'Pat 8s or better. Premium 1-card 7 draws (2347–2567). Straight 1-card 7 draws (2345–2456). 1-card to 86/87 with deuce. 234-267. 238-258.'},
+      {pos:'HJ (21.6%)', text:'EP hands + any 1-card to 87 without straight draw. 268.'},
+      {pos:'CO (31.8%)', text:'HJ hands + 278, 3457, 3467, 347–367, 348–378, 27.'},
+      {pos:'BTN (44.9%)', text:'CO hands + 345, 346, 457, 458, 467, 468. 23–26.'},
+    ], vsopen:[
+      {pos:'BTN vs CO (raise)', text:'2-3-4, 2-3-7 with blockers → raise. 4-5-7 with extra low blocker: raise. 4-5-7 without blocker: fold.'},
+      {pos:'SB vs BTN (raise)', text:'Raise all 2-card draws you play. 2-3-4-5 or 3-4-5-7 + extra 4: raise, take 1.'},
+      {pos:'CO vs HJ (call)', text:'Call all 2-card draws (let SB/BB over-call). Fold 3-card draws.'},
+      {pos:'BB extra 8 blocker', text:'3-bet with extra 8 blocker vs loose BTN.'},
+    ], bbdefend:[
+      {pos:'vs SB', text:'Defend 6-4 for sure, maybe 6-5. Never defend and take 4. Not hands that multi-way take 2 and HU take 1.'},
+      {pos:'vs BTN', text:'Extra 8 blocker: 3-bet. Depends on BTN tendencies.'},
+    ]}
+  },
+  'BADUGI':{ label:'Badugi',          fn:hBadugi, modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP','MP (LJ/HJ)','CO','BTN','SB'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP', text:'Pat J-badugi or better. Strong 1-card draws A-2-3 through ~A-3-7. No 2-card draws. No rough 7+ draws (7-6-3, 9-6-5). J-badugi is weakest EP open.'},
+      {pos:'MP (LJ/HJ)', text:'Add smooth 7–8 draws: A-4-7, 2-3-7, 3-4-6. Some 2-card draws with A-2 blockers. Breakable Q-badugis.'},
+      {pos:'CO', text:'Most 1-card draws, all 3-card 8s. Smooth 9-draws marginal. Fold weakest 1-card draws (8-7-6).'},
+      {pos:'BTN', text:'Nearly all 1-card draws (incl. rough: 8-7-5, 9-7-2 vs weak). Snow hands 3 suited under-8. D2-5-7 standard.'},
+      {pos:'SB', text:'Raise all 1-card draws (even A-4-8, 3-4-8). Limp all 2-card draws. A-4-7: raise. Naked A-4: limp. A-2-8: limp draw 2. 3-4-8: raise draw 1.'},
+    ], vsopen:[
+      {pos:'vs EP (call!)', text:'CALL all 1-card draws — do NOT raise vs EP. 3-betting caps your calling range. A-2-3 vs EP: call.'},
+      {pos:'vs HJ/LJ (raise)', text:'Raise all 1-card draws. They open some 2-card draws; 1-card draws push equity edge.'},
+      {pos:'vs CO (raise)', text:'Raise ALL 1-card draws. From SB: raise to knock out BB.'},
+      {pos:'vs BTN (raise)', text:'Raise ALL 1-card draws. BTN widest range. Raise everything from blinds incl. 3-4-6, 2-3-7.'},
+    ], bbdefend:[
+      {pos:'vs EP', text:'All 1-card draws (call, don\'t raise). A-2-4 for balance. 2-card draws (A-2, A-3, 2-3) for 1 bet. Fold K/Q badugis vs tight EP.'},
+      {pos:'vs HJ', text:'All 1-card draws. Weakest 2-card: ~A-4, D2-4. D2-5-7 close. D2-6: fold.'},
+      {pos:'vs CO', text:'Defend 3-4 and A-5. Raise all 1-card draws. Fold 3-5, 3-6.'},
+      {pos:'vs BTN', text:'Defend wider (D2-5 in cash). All 1-card draws. 8-4 and worse: fold.'},
+    ]}
+  },
+  'BADEUCY':{ label:'Badeucy',        fn:hBadeucy,modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP','HJ','CO','BTN'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP (~12.5%)', text:'Pat 8s or better. Premium 7 draws (2-3-4-7) rainbow/3 suits. Straight 7 draws with deuce (2-3-4-5 through 2-4-5-6). 3-4-5-6 through 3-5-6-7. 1-card to 86/87 with deuce. 2-3-4 through 2-6-7, 2-3-8 through 2-5-8 rainbow. 3-4-5 through 3-5-7 rainbow.'},
+      {pos:'HJ (~14.2%)', text:'All EP hands + any Three to Six rainbow.'},
+      {pos:'CO (~23.9%)', text:'HJ hands + A27–A57, 237–257, 347, 357, 457 rainbow. Four Wheel two suits. Three Wheel two suits.'},
+      {pos:'BTN (~40.4%)', text:'CO hands + Four to Six two suits. Three to Six two suits. A2–34 rainbow.'},
+    ], vsopen:[
+      {pos:'Raise', text:'BTN vs CO: raise all 2-card draws (3-4-7 always; 4-5-7 with blocker). SB vs BTN: raise all 2-card draws. 2-3-4 with blockers: raise for value.'},
+      {pos:'Call', text:'5-8 type hands — the defending threshold. 4-5-7 vs CO/BTN defend.'},
+      {pos:'Fold', text:'5-9 type hands — always fold. 4-7 multi-way without blocker: fold. Below 5-8 threshold: fold.'},
+    ], bbdefend:[
+      {pos:'vs CO', text:'4-5-7, 2-4-5-7 type hands. Defend 4-5-7 even against 3-bet. Fold 4-7 multi-way without blocker. 5-9: always fold.'},
+      {pos:'vs BTN', text:'Defend 5-8 and better heads-up. Fold 5-9. Threshold is 5-8.'},
+      {pos:'vs SB', text:'2-3-6, 2-6-6 type hands. Fold 5-9, 4-7 multi-way.'},
+    ]}
+  },
+  'BADACEY':{ label:'Badacey',        fn:hBadacey,modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP','HJ','CO','BTN'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP (10.3%)', text:'Good Pat 7s or better. Four Wheel Cards (2345) rainbow/3 suits. Four to Six (A256) rainbow/3 suits. Three Wheel rainbow. A26–A46 rainbow.'},
+      {pos:'HJ (13.6%)', text:'EP hands + Any Three to Six rainbow.'},
+      {pos:'CO (23.9%)', text:'HJ hands + A27–A57, 237–257, 347, 357, 457 rainbow. Four Wheel two suits. Three Wheel two suits.'},
+      {pos:'BTN (40.4%)', text:'CO hands + Four to Six two suits. Three to Six two suits. A2–34 rainbow.'},
+    ], vsopen:[
+      {pos:'Raise', text:'Strong 2-card hands (2-3-5, A-3+ suited low): raise, not flat. 2-3-4 from SB vs HJ: raise to over-represent. 4-5-6-9 with blockers vs wide opener: raise.'},
+      {pos:'Call', text:'A-5-7 vs 3-bet: call. 3-4 and A-5 type hands vs CO. Wider vs BTN.'},
+      {pos:'Fold', text:'3-5, 3-6 vs CO. Weak hands without two-way potential.'},
+    ], bbdefend:[
+      {pos:'vs CO', text:'3-4 and A-5; raise all 1-card draws. Fold 3-5, 3-6.'},
+      {pos:'vs HJ', text:'Defend 3-5. (Partially covered.)'},
+      {pos:'vs BTN', text:'Defend wider. Depends on opponent.'},
+    ]}
+  },
+  'A5TD':  { label:'A-5 Triple Draw', fn:hA5TD,   modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP/HJ (~27%)','CO (~32%)','BTN (~43%)'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP/HJ (~27%)', text:'Made 7s or better. Four wheel cards. Four to a six. Three wheel cards. A26, A46, 236, 246, 346. Bottom hand 346 ~46% vs A23. Sixes building toward 65-low excluded (reverse implied odds).'},
+      {pos:'CO (~32%)', text:'EP hands + Three to a six. Trim bottom if button/blinds loose. Add A2, A3, 23 if remaining players tight.'},
+      {pos:'BTN (~43%)', text:'CO hands + A2 through 34. Avoid over-opening (opponents notice raise-and-draw-three).'},
+    ], vsopen:[
+      {pos:'Raise (most hands)', text:'Re-raise any pat hand or 1-card draw. Worst 1-card draw 3456 vs A23 has ~58% equity. Re-raise premium 2-card draws (A23, A24, A34) vs openers who open A2.'},
+      {pos:'Call', text:'Cold-call weaker 2-card draws (A36) to allow weak player in blinds. A23 ~55/45 favorite — can cold-call sometimes.'},
+      {pos:'Fold A2 from SB', text:'vs tight EP: fold A2. vs loose aggressive late: can call A2.'},
+    ], bbdefend:[
+      {pos:'vs Late (CO/BTN)', text:'Defend with at least button opening range. When SB raises: add A5, 25, 35, 45 to button range. Re-raise any 2-card draw or better.'},
+      {pos:'vs SB', text:'Re-raise many hands. Must not let SB open any two profitably.'},
+    ]}
+  },
+  '5CD':   { label:'5-Card Draw',     fn:h5CD,    modes:['open','vsopen','bbdefend'],
+    positions:{ open:['UTG','HJ','CO','BTN','SB'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'UTG', text:'KK (with ace blocker) or AA. Ace-high flush draw (table-dependent). Two pair jacks up or better. Pat 7-5 or better.'},
+      {pos:'HJ', text:'KK+. A/K-high flush draws. All two pair or better.'},
+      {pos:'CO', text:'QQ+. All flush draws (Q-high+). High OESD (K-Q-J-T). Four broadway (A-Q-J-T). All two pair+.'},
+      {pos:'BTN (~51%)', text:'99+. All flush draws. All OESD. High gutshots. Three to a wheel (2-3-5). Three to a six with ace.'},
+      {pos:'SB', text:'99+. A/K-high flush draws only (OOP). Two pair+. Pat 7-5 or better. Four to a wheel.'},
+    ], vsopen:[
+      {pos:'Raise', text:'Trips+ vs any opener. Two pair+ vs CO/BTN. Ace-high flush draw vs CO/BTN (semi-bluff). AA vs CO/BTN.'},
+      {pos:'Call', text:'AA vs EP. Ace-high flush draw vs EP. KK vs CO/BTN late. QQ vs CO from BB. TT+ vs BTN.'},
+      {pos:'Fold', text:'KK vs tight EP. QQ vs MP. QQ vs EP from BB. 99 vs BTN.'},
+    ], bbdefend:[
+      {pos:'vs EP', text:'Trips+, two pair, AA, ace-high flush draws. Fold KK and below.'},
+      {pos:'vs MP/HJ', text:'Two pair+, AA, KK, ace/king-high flush draws. Fold QQ and below.'},
+      {pos:'vs CO', text:'AA+, QQ-KK, all flush draws, four to a wheel, four to a six, three to a wheel with ace. Fold JJ and below.'},
+      {pos:'vs BTN', text:'TT+, all flush draws, high OESD. Fold 99 and below. Ante factor: flush draws profitable with large ante.'},
+    ]}
+  },
+  'ARCHIE':{ label:'Archie (6-6)',     fn:hArchie, modes:['open','vsopen','bbdefend'],
+    positions:{ open:['EP (UTG)','Middle Position','Late (CO/BTN)'], vsopen:['Any'], bbdefend:['BB'] },
+    ref:{ open:[
+      {pos:'EP', text:'High: Two pair jacks up+, pair of aces (tight), ace-high flush draw, SF draws (QJT9). Low: Pat 7-5+, four to a wheel, four to a six with ace/straight draw, flush draw four low cards. NEVER: weak lows without ace or straight draw (2-4-6-7) ~20% equity 3-way.'},
+      {pos:'MP', text:'High: All two pair+, AA, KK tight, Q-high+ flush draws. Low: Pat 7-5+, four to wheel, four to six with ace, flush draw three low cards.'},
+      {pos:'Late (CO/BTN ~51%)', text:'High: All two pair+, 66-JJ (judgement; 6-6 qualifies immediately!), all flush draws, four broadway. Low: Pat 7-5+, four to wheel, four to six, three to wheel (2-3-5), three to six with ace. NEVER: weak lows without ace or straight draw.'},
+    ], vsopen:[
+      {pos:'Raise', text:'Trips+ vs any opener. Two pair+ vs CO/BTN. Ace-high flush draw vs CO/BTN (semi-bluff). Premium two-way draws (A-3-4-5 suited) vs EP.'},
+      {pos:'Call', text:'KK vs EP (don\'t raise). Four to a wheel vs EP/MP. AA vs strong openers. QQ+ vs CO/BTN from BB.'},
+      {pos:'Fold', text:'KK vs tight EP range if marginal. JJ vs CO from BB. 66-TT vs CO/BTN unless qualifier met.'},
+    ], bbdefend:[
+      {pos:'vs EP', text:'Trips+, ace-high flush draws, four to a wheel, aces. Fold most — EP is very strong.'},
+      {pos:'vs MP', text:'Two pair+, king-high+ flush draws, four to a wheel, four to a six with ace, aces.'},
+      {pos:'vs CO', text:'QQ+, all flush draws, four to a wheel, four to a six, three to a wheel with ace.'},
+      {pos:'vs BTN', text:'66+, all flush draws, four to a wheel, four to a six, three to a wheel. Fold three to a six without ace. 5-5 does NOT qualify.'},
+    ]}
+  },
+};
 
-function setGame(g) {
-  game = g;
-  mode = GAMES[g].modes[0];
-  pos = GAMES[g].positions[mode][0];
-  correct=0; total=0;
+// ── State ────────────────────────────────────────────────────────
+let game='27SD', mode='open', pos='EP';
+let correct=0, total=0, curHand=null;
+
+// ── UI builders ──────────────────────────────────────────────────
+function buildGameNav(){
+  document.getElementById('gameNav').innerHTML=Object.entries(GAMES).map(([k,g])=>
+    `<button class="game-tab${game===k?' active':''}" onclick="setGame('${k}')">${g.label}</button>`).join('');
+}
+function buildModeNav(){
+  document.getElementById('modeNav').innerHTML=GAMES[game].modes.map(m=>
+    `<button class="mode-btn${mode===m?' active':''}" onclick="setMode('${m}')">${MODE_LABELS[m]}</button>`).join('');
+}
+function buildPosNav(){
+  const positions=GAMES[game].positions[mode]||[];
+  document.getElementById('posNav').innerHTML=positions.map(p=>
+    `<button class="pos-btn${pos===p?' active':''}" onclick="setPos('${p}')">${p}</button>`).join('');
+}
+function buildRef(){
+  const ref=GAMES[game].ref[mode]||[];
+  document.getElementById('refPanel').innerHTML=
+    `<h4>${GAMES[game].label} — ${MODE_LABELS[mode]}</h4>`+
+    ref.map(r=>`<div class="ref-row"><span class="ref-pos">${r.pos}:</span> ${r.text}</div>`).join('')+
+    (mode==='open'?`<div class="ref-note">Open = RFI (raise as first voluntary action) — raise only, no limp.</div>`:'');
+}
+function toggleRef(){
+  const p=document.getElementById('refPanel'),t=document.getElementById('refToggleText');
+  if(p.style.display==='block'){p.style.display='none';t.textContent='Show reference';}
+  else{buildRef();p.style.display='block';t.textContent='Hide reference';}
+}
+function setGame(g){
+  game=g; mode=GAMES[g].modes[0]; pos=(GAMES[g].positions[mode]||['Any'])[0];
+  correct=0;total=0;
   document.getElementById('refPanel').style.display='none';
   document.getElementById('refToggleText').textContent='Show reference';
-  document.getElementById('headerGame').textContent = GAMES[g].label;
-  buildGameNav(); buildModeNav(); buildPosNav(); updateStats(); next();
+  document.getElementById('headerGame').textContent=GAMES[g].label;
+  buildGameNav();buildModeNav();buildPosNav();updateStats();next();
 }
-
-function setMode(m) {
-  mode = m;
-  pos = GAMES[game].positions[m][0];
+function setMode(m){
+  mode=m; pos=(GAMES[game].positions[m]||['Any'])[0];
   document.getElementById('refPanel').style.display='none';
   document.getElementById('refToggleText').textContent='Show reference';
-  buildModeNav(); buildPosNav(); next();
+  buildModeNav();buildPosNav();next();
 }
+function setPos(p){pos=p;buildPosNav();next();}
 
-function setPos(p) { pos=p; buildPosNav(); next(); }
-
-function next() {
-  curHand = genHand();
-  document.getElementById('scenBadge').textContent = MODE_LABELS[mode];
-  document.getElementById('posBadge').textContent = pos;
-  document.getElementById('handEl').innerHTML = renderHand(curHand.cards);
-
-  const desc = (game==='5CD'||game==='ARCHIE') ? handDescHigh(curHand.cards) : handDesc27(curHand.cards, curHand.draws);
-  document.getElementById('handDescEl').textContent = desc + (curHand.draws>0?` — drawing ${curHand.draws}`:'');
-
-  const ctx = document.getElementById('contextEl');
-  if(curHand.context) { ctx.textContent=curHand.context; ctx.style.display='block'; }
-  else { ctx.style.display='none'; }
-
-  // Build action buttons
-  const btns = document.getElementById('actionsEl');
-  const acts = curHand.actions || ['open','fold'];
-  btns.innerHTML = acts.map(a => {
-    const labels = {open:'Open raise',fold:'Fold',call:'Call / defend',threebet:'3-Bet',bbdefend_call:'Defend'};
-    const cls = {open:'open',fold:'fold',call:'call',threebet:'threebet',bbdefend_call:'call'}[a]||'open';
-    return `<button class="act-btn ${cls}" onclick="answer('${a}')">${labels[a]||a}</button>`;
-  }).join('');
-
+function next(){
+  curHand=GAMES[game].fn(mode,pos);
+  document.getElementById('scenBadge').textContent=MODE_LABELS[mode];
+  document.getElementById('posBadge').textContent=pos;
+  document.getElementById('handEl').innerHTML=renderHand(curHand.cards);
+  const isHigh=game==='5CD'||game==='ARCHIE';
+  const draws=curHand.draws||0;
+  document.getElementById('handDescEl').textContent=(isHigh?descHigh(curHand.cards):descLow(curHand.cards,draws))+(draws>0&&!isHigh?'':draws>0?` — drawing ${draws}`:'');
+  const ctx=document.getElementById('contextEl');
+  if(curHand.context){ctx.textContent=curHand.context;ctx.style.display='block';}
+  else ctx.style.display='none';
+  // Build buttons
+  const ca=curHand.correctAction;
+  let btns;
+  if(mode==='open'){
+    btns=`<button class="act-btn open" onclick="answer('open')">Open raise</button><button class="act-btn fold" onclick="answer('fold')">Fold</button>`;
+  } else {
+    btns=`<button class="act-btn call" onclick="answer('call')">Call</button><button class="act-btn raise" onclick="answer('raise')">Raise</button><button class="act-btn fold" onclick="answer('fold')">Fold</button>`;
+  }
+  document.getElementById('actionsEl').innerHTML=btns;
   document.getElementById('actionsEl').style.display='flex';
   document.getElementById('feedbackArea').style.display='none';
 }
 
-function answer(action) {
-  const hand = curHand;
-  const isPositive = ['open','call','threebet','bbdefend_call'].includes(action);
-  const correct_answer = hand.isOpen;
-  const isCorrect = isPositive === correct_answer;
-  total++;
-  if(isCorrect) correct++;
-  updateStats();
-
-  const fb = document.getElementById('feedbackBox');
-  const correctAction = hand.isOpen ? (hand.actions.includes('threebet')?'3-bet':hand.actions.includes('call')?'call':'open raise') : 'fold';
-  fb.className = 'feedback '+(isCorrect?'correct':'wrong');
-  fb.innerHTML = (isCorrect?'✓ Correct!':'✗ Wrong. Should '+correctAction) +
-    `<div class="reason">${hand.reason}</div>`;
-
+function answer(action){
+  const ca=curHand.correctAction;
+  const isCorrect=action===ca;
+  total++;if(isCorrect)correct++;updateStats();
+  const fb=document.getElementById('feedbackBox');
+  const label={open:'open raise',fold:'fold',call:'call',raise:'raise'}[ca]||ca;
+  fb.className='feedback '+(isCorrect?'correct':'wrong');
+  fb.innerHTML=(isCorrect?'✓ Correct!':'✗ Wrong — should '+label)+`<div class="reason">${curHand.reason}</div>`;
   document.getElementById('actionsEl').style.display='none';
   document.getElementById('feedbackArea').style.display='block';
 }
-
-function updateStats() {
-  document.getElementById('sCorrect').textContent = correct;
-  document.getElementById('sTotal').textContent = total;
-  const pct = total ? Math.round(100*correct/total) : null;
-  const el = document.getElementById('sPct');
-  el.textContent = pct===null?'—':pct+'%';
-  el.className = 'stat-val'+(pct>=75?' good':'');
+function updateStats(){
+  document.getElementById('sCorrect').textContent=correct;
+  document.getElementById('sTotal').textContent=total;
+  const pct=total?Math.round(100*correct/total):null;
+  const el=document.getElementById('sPct');
+  el.textContent=pct===null?'—':pct+'%';
+  el.className='stat-val'+(pct>=75?' good':'');
 }
 
-// Init
 setGame('27SD');
-
-if('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
